@@ -8,7 +8,7 @@ export function SelectedWork() {
   return (
     <Section
       id="work"
-      index="01"
+      index="02"
       title="Selected work"
       caption="Shipped for clients and community"
     >

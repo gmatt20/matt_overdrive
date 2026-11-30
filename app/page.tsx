@@ -16,11 +16,11 @@ export default function MattOverdrive() {
 
           <main className="pb-16 pt-16 lg:py-16">
             <div className="space-y-24 lg:space-y-28">
+              <About />
               <SelectedWork />
               <Building />
               <Experience />
               <Recognition />
-              <About />
               <Contact />
             </div>
           </main>

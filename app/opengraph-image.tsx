@@ -56,24 +56,39 @@ export default async function OpengraphImage() {
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div
             style={{
-              fontSize: 96,
+              fontSize: 76,
               fontWeight: 800,
               letterSpacing: "-0.045em",
-              lineHeight: 1,
+              lineHeight: 1.02,
               color: "#fafafa",
             }}
           >
-            Matthew Garcia
-          </div>
-          <div style={{ fontSize: 34, color: "#7788aa" }}>
             Software Engineer
           </div>
-          <div style={{ fontSize: 25, color: "#a1a1a1", maxWidth: 880 }}>
-            I build AI products end to end — voice agents, agentic systems, and
-            the apps around them.
+          <div
+            style={{
+              fontSize: 76,
+              fontWeight: 800,
+              letterSpacing: "-0.045em",
+              lineHeight: 1.02,
+              color: "#7788aa",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Building AI-powered products
+          </div>
+          <div
+            style={{
+              marginTop: 14,
+              fontSize: 24,
+              letterSpacing: "0.06em",
+              color: "#a1a1a1",
+            }}
+          >
+            Full-stack engineering / Voice AI / Agentic systems
           </div>
         </div>
 
@@ -85,7 +100,7 @@ export default async function OpengraphImage() {
             color: "#7a7a7a",
           }}
         >
-          <div>MSWE @ UC Irvine · Dec 2027</div>
+          <div>Matthew Garcia · MSWE @ UC Irvine</div>
           <div>{site.location}</div>
         </div>
       </div>

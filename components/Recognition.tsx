@@ -7,7 +7,7 @@ export function Recognition() {
   return (
     <Section
       id="recognition"
-      index="04"
+      index="05"
       title="Recognition"
       caption="Hackathon awards"
     >

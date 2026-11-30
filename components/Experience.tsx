@@ -8,7 +8,7 @@ export function Experience() {
   return (
     <Section
       id="experience"
-      index="03"
+      index="04"
       title="Experience"
       caption="2 internships · App Store release · 1,000+ users served"
     >

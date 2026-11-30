@@ -6,13 +6,9 @@ export const site = {
   url: "https://www.mattships.com",
   name: "Matthew Garcia",
   role: "Software Engineer",
-  tagline:
-    "I build AI products end to end — voice agents, agentic systems, and the web apps around them.",
   location: "Anaheim, CA",
   availability: "Open to Summer 2027 SWE internships",
   availabilityDetail: "MSWE @ UC Irvine · Dec 2027",
-  now: "Currently building agent infrastructure and an AI journaling platform.",
-
   // Set these to enable the Résumé / Email buttons in the hero and contact section.
   email: null as string | null,
   resumeUrl: null as string | null,
@@ -30,9 +26,10 @@ export const site = {
 } as const;
 
 export const nav = [
+  { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
   { label: "Building", href: "#building" },
   { label: "Experience", href: "#experience" },
-  { label: "About", href: "#about" },
+  { label: "Recognition", href: "#recognition" },
   { label: "Contact", href: "#contact" },
 ] as const;

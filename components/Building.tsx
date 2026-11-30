@@ -94,7 +94,7 @@ export function Building() {
   return (
     <Section
       id="building"
-      index="02"
+      index="03"
       title="Building now"
       caption="Current work — status always visible"
     >
