@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# mattships.com
 
-## Getting Started
+My personal site — [mattships.com](https://www.mattships.com).
 
-First, run the development server:
+I'm a software engineer building AI products end to end: voice agents, agentic
+systems, and the web apps around them. Currently an M.S. Software Engineering
+student at UC Irvine, seeking Summer 2027 software engineering internships.
+
+## What's on the site
+
+- **Selected work** — shipped client and community projects, led by
+  [UniConnect](https://uniconnect.social) (live on the App Store).
+- **Building now** — current work in the open: Tonavo, AgentFlow, Sophron,
+  PastYou. Status badges and last-updated dates instead of dead links.
+- **Experience** — internships, teaching, and an open-source contribution.
+- **Recognition** — two hackathon wins, with links to the projects behind them.
+
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui
+primitives · `next/og` for the social card.
+
+## Running it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev     # http://localhost:3000
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Editing content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What                     | Where                 |
+| ------------------------ | --------------------- |
+| Name, email, résumé, links | `lib/site.ts`       |
+| Client + in-progress work  | `data/projects.ts`  |
+| Experience and education   | `data/experience.ts` |
+| Hackathon awards           | `data/recognition.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`lib/site.ts` drives the header CTAs, so adding an email or résumé URL turns the
+buttons on automatically — no component edits needed.
 
-## Learn More
+## Design notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+One palette (`#7788aa` on near-black neutrals), Outfit for UI text, JetBrains
+Mono for metadata, and a 10px card radius. No hover-only content: every card
+shows its title, stack, and status at rest, because hover doesn't exist on a
+phone.

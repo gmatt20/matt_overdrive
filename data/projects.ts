@@ -1,266 +1,175 @@
-import tkd from "@/public/tkd.webp";
 import acm from "@/public/acm.webp";
 import aisc from "@/public/aisc.webp";
-import Bravo from "@/public/bravo.webp";
-import GradeMeIn from "@/public/GradeMeIn.webp";
-import BitWizards from "@/public/BitWizards.webp";
-import Cinemagine from "@/public/Cinemagine.webp";
-import neovim from "@/public/neovim.webp";
-import caremate from "@/public/caremate.webp";
-import neuronbook from "@/public/neuronbook.webp";
-import charity_water from "@/public/charity_water.webp";
-import ponder from "@/public/ponder.webp";
-import cast from "@/public/cast.webp";
+import tkd from "@/public/tkd.webp";
 import uniconnect from "@/public/uniconnect.webp";
+import bravo from "@/public/bravo.webp";
 
 import {
-  SiNextdotjs,
-  SiDeepgram,
-  SiClerk,
-  SiMongodb,
-  SiTailwindcss,
-  SiTauri,
-  SiSqlite,
-  SiGooglegemini,
-  SiTypescript,
-  SiDrizzle,
-  SiFigma,
-  SiLua,
-  SiNeovim,
-  SiHtml5,
-  SiCss3,
-  SiJavascript,
-  SiClaude,
-  SiStripe,
-  SiPython,
-  SiPypi,
-  SiGithubactions,
-  SiPytest,
-  SiFlask,
-  SiLangchain,
-  SiFastapi,
-  SiReact,
-  SiSupabase,
-  SiVercel,
   SiApple,
+  SiClaude,
+  SiDeepgram,
+  SiFigma,
+  SiGooglecalendar,
+  SiNextdotjs,
+  SiStripe,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
 } from "react-icons/si";
-import { PlugZap, Database, BrainCircuit, CodeXml } from "lucide-react";
 import { Project } from "@/types/Project";
 
-export const ProjectData: Project[] = [
+/** Shipped, verifiable work — leads the page. */
+export const clientProjects: Project[] = [
   {
-    url: Bravo,
-    link: "https://agentbravo.xyz/",
-    title: "Agent Bravo AI",
-    description:
-      "A live, voice-first AI calendar assistant built solo end-to-end. Real-time Deepgram voice pipeline with LLM command parsing, two-way Google Calendar sync, and Stripe subscription billing.",
-    techStack: [
-      { name: "Deepgram", icon: SiDeepgram },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Claude", icon: SiClaude },
-      { name: "Stripe", icon: SiStripe },
-      { name: "Neon", icon: Database },
-      { name: "Drizzle", icon: SiDrizzle },
-    ],
-    alt: "Picture of Agent Bravo AI",
-    fit: "contain",
-    category: "flagship",
-  },
-  {
-    url: GradeMeIn,
-    link: "https://devpost.com/software/grademein/",
-    title: "GradeMeIn (SB Hacks Winner)",
-    description:
-      "An AI-powered LMS designed to detect plagiarism. Uses a custom voice agent to interview students about their submission to verify authorship.",
-    techStack: [
-      { name: "Hackathon", icon: CodeXml },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Deepgram", icon: SiDeepgram },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "Tailwind", icon: SiTailwindcss },
-    ],
-    alt: "Picture of GradeMeIn",
-    category: "hackathon-win",
-  },
-  {
-    url: cast,
-    link: "https://github.com/gmatt20/cast",
-    title: "Cast",
-    description:
-      "An open-source CLI that scaffolds new project structures from a single command. Published to PyPI with automated GitHub Actions releases and a pytest suite.",
-    techStack: [
-      { name: "Python", icon: SiPython },
-      { name: "PyPI", icon: SiPypi },
-      { name: "GitHub Actions", icon: SiGithubactions },
-      { name: "pytest", icon: SiPytest },
-    ],
-    alt: "Picture of Cast CLI",
-    fit: "contain",
-    category: "personal",
-  },
-  {
-    url: ponder,
-    link: "https://ponder-9thg-8xxgoc2uw-gmattdevs-4416s-projects.vercel.app/",
-    title: "Ponder",
-    description:
-      "A privacy-first notes app that runs offline. I built a dual database architecture with SQLite for the desktop app and IndexedDB for the browser.",
-    techStack: [
-      { name: "Tauri", icon: SiTauri },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "SQLite", icon: SiSqlite },
-      { name: "Zustand", icon: BrainCircuit },
-    ],
-    alt: "Picture Ponder: Privacy First Notes App",
-    category: "personal",
-  },
-  {
-    url: neovim,
-    link: "https://github.com/gmatt20/overdrive.nvim/",
-    title: "overdrive.nvim",
-    description:
-      "My personal Neovim configuration written in Lua. Optimized for React and TypeScript development with custom LSP setups.",
-    techStack: [
-      { name: "Lua", icon: SiLua },
-      { name: "Neovim", icon: SiNeovim },
-      { name: "Lazy.nvim", icon: Database },
-      { name: "Mason", icon: PlugZap },
-    ],
-    alt: "Picture of overdrive.nvim",
-    category: "personal",
-  },
-  {
-    url: Cinemagine,
-    link: "https://devpost.com/software/cinemagine/",
-    title: "Cinemagine",
-    description:
-      "A movie discovery engine that uses RAG (Retrieval-Augmented Generation) to give personalized recommendations based on your current mood.",
-    techStack: [
-      { name: "Hackathon", icon: CodeXml },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Gemini", icon: SiGooglegemini },
-      { name: "Clerk", icon: SiClerk },
-    ],
-    alt: "Picture of Cinemagine",
-    category: "hackathon",
-  },
-  {
-    url: BitWizards,
-    link: "https://devpost.com/software/bit-wizards/",
-    title: "BitWizards",
-    description:
-      "An interactive educational platform built in 24 hours. Features complex game logic and responsive animations to make learning fun.",
-    techStack: [
-      { name: "Hackathon", icon: CodeXml },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind", icon: SiTailwindcss },
-      { name: "Clerk", icon: SiClerk },
-    ],
-    alt: "Picture of BitWizards",
-    category: "hackathon",
-  },
-  {
-    url: neuronbook,
-    link: "https://devpost.com/software/neuronbook",
-    title: "NeuronBook",
-    description:
-      "Turns passive PDF reading into active mastery using AI-powered Socratic questions and a visual knowledge graph that evolves as you learn. Built at DeveloperWeek 2026.",
-    techStack: [
-      { name: "Hackathon", icon: CodeXml },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Flask", icon: SiFlask },
-      { name: "LangChain", icon: SiLangchain },
-    ],
-    alt: "Picture of NeuronBook",
-    category: "hackathon",
-  },
-  {
-    url: caremate,
-    link: "https://devpost.com/software/caremate-ohnrv9",
-    title: "CareMate",
-    description:
-      "A multimodal AI platform that detects caregiver burnout in real time, synthesizing multiple data streams into a unified 0–100 risk score and generating actionable, tailored interventions. Built at RoseHack 2026.",
-    techStack: [
-      { name: "Hackathon", icon: CodeXml },
-      { name: "React Native", icon: SiReact },
-      { name: "FastAPI", icon: SiFastapi },
-      { name: "Gemini", icon: SiGooglegemini },
-    ],
-    alt: "Picture of CareMate",
-    category: "hackathon",
-  },
-  {
-    url: uniconnect,
-    link: "https://uniconnect.social",
+    slug: "uniconnect",
     title: "UniConnect",
+    tagline:
+      "A two-sided platform for a live iOS campus-events app: admin dashboard, vendor portal, and marketing site.",
     description:
-      "A two-sided platform for a live iOS campus-events app — an admin dashboard and a vendor portal (9 Santa Barbara businesses onboarded) on Supabase, plus the Next.js marketing site.",
-    techStack: [
+      "Built during a lead development internship. Admins moderate content and read analytics; vendors publish deals for UC Santa Barbara students under Supabase row-level security.",
+    role: "Lead Development Intern",
+    period: "Feb – May 2026",
+    category: "client",
+    impact: ["9 vendors onboarded", "5+ admins", "App Store"],
+    stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Supabase", icon: SiSupabase },
       { name: "Vercel", icon: SiVercel },
       { name: "iOS", icon: SiApple },
     ],
-    alt: "Picture of UniConnect",
-    category: "community",
+    image: uniconnect,
+    href: "https://uniconnect.social",
+    links: [
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/us/app/uniconnect-find-your-people/id6760719946",
+      },
+    ],
   },
   {
-    url: acm,
-    link: "https://acm.cs.ucr.edu/",
+    slug: "acm",
     title: "ACM @ UCR",
-    description:
-      "The official website for UCR's largest Computer Science club. I worked in a frontend development team to serve over 1,000 active student members.",
-    techStack: [
+    tagline:
+      "Official site for UCR’s largest computer science club, serving 1,000+ active members.",
+    role: "Frontend Software Engineer",
+    period: "2025",
+    category: "client",
+    impact: ["1,000+ members"],
+    stack: [
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind", icon: SiTailwindcss },
-
       { name: "TypeScript", icon: SiTypescript },
+      { name: "Tailwind", icon: SiTailwindcss },
       { name: "Figma", icon: SiFigma },
     ],
-    alt: "Picture of the ACM @ UCR Website",
-    category: "community",
+    image: acm,
+    href: "https://acm.cs.ucr.edu/",
   },
   {
-    url: aisc,
-    link: "https://aisc.ucrhighlanders.org/",
+    slug: "aisc",
     title: "AI Student Collective",
-    description:
-      "A central resource hub for AI students at UCR. Built it with an awesome frontend team.",
-    techStack: [
+    tagline:
+      "Resource hub for UCR’s AI community — events, projects, and onboarding in one place.",
+    role: "Frontend Engineer",
+    period: "2025",
+    category: "client",
+    stack: [
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind", icon: SiTailwindcss },
       { name: "TypeScript", icon: SiTypescript },
+      { name: "Tailwind", icon: SiTailwindcss },
       { name: "Figma", icon: SiFigma },
     ],
-    alt: "Picture of the AI Student Collective @ UCR Website",
-    category: "community",
+    image: aisc,
+    href: "https://aisc.ucrhighlanders.org/",
   },
   {
-    url: tkd,
-    link: "https://tkd.ucrhighlanders.org/",
+    slug: "tkd",
     title: "TKD @ UCR",
-    description:
-      "The official website for UCR Taekwondo team. Focused on fast load times and mobile responsiveness.",
-    techStack: [
+    tagline:
+      "Official site for the UCR Taekwondo team, built for fast loads and small screens.",
+    role: "Frontend Engineer",
+    period: "2025",
+    category: "client",
+    stack: [
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind", icon: SiTailwindcss },
       { name: "TypeScript", icon: SiTypescript },
+      { name: "Tailwind", icon: SiTailwindcss },
       { name: "Figma", icon: SiFigma },
     ],
-    alt: "Picture of The Taekwondo @ UCR Website",
-    category: "community",
+    image: tkd,
+    href: "https://tkd.ucrhighlanders.org/",
+  },
+];
+
+/**
+ * What I'm working on now. Status is always visible — no dead cards.
+ * TODO: add real stack chips as each project gets a public surface.
+ */
+export const buildingProjects: Project[] = [
+  {
+    slug: "tonavo",
+    title: "Tonavo",
+    tagline:
+      "Voice-first scheduling agent that turns a spoken conversation into real calendar changes.",
+    description:
+      "Solo-built end to end: a real-time Deepgram voice pipeline, LLM intent parsing, two-way Google Calendar sync, and Stripe billing.",
+    role: "Solo engineer",
+    category: "building",
+    status: "LIVE",
+    focus: "Voice agents · Scheduling",
+    privateSource: true,
+    updated: "Nov 2026",
+    stack: [
+      { name: "Deepgram", icon: SiDeepgram },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Claude", icon: SiClaude },
+      { name: "Calendar", icon: SiGooglecalendar },
+      { name: "Stripe", icon: SiStripe },
+    ],
+    image: bravo,
+    fit: "contain",
+    href: "https://agentbravo.xyz/",
   },
   {
-    url: charity_water,
-    link: "https://gmatt20.github.io/charity-water-lp/",
-    title: "Charity: Water Landing Page",
+    slug: "agentflow",
+    title: "AgentFlow",
+    tagline:
+      "Orchestration engine for multi-agent LLM workflows — typed tool contracts, retries, and runs you can actually debug.",
     description:
-      "A responsive landing page project focused on semantic HTML and accessibility standards. This was built when I was a trainee at the Global Career Accelerator",
-    techStack: [
-      { name: "HTML5", icon: SiHtml5 },
-      { name: "CSS3", icon: SiCss3 },
-      { name: "JavaScript", icon: SiJavascript },
-    ],
-    alt: "Picture Charity: Water Landing Page",
-    category: "community",
+      "In development. The goal is agent runs that are inspectable step by step instead of a black box.",
+    role: "Solo engineer",
+    category: "building",
+    status: "IN DEV",
+    focus: "Agent orchestration",
+    privateSource: true,
+    updated: "Nov 2026",
+  },
+  {
+    slug: "sophron",
+    title: "Sophron",
+    tagline:
+      "AI journaling that remembers — retrieval over your own entries turns months of writing into context.",
+    description:
+      "Instead of generic advice, it resurfaces what you already wrote and points at the patterns across it.",
+    role: "Solo engineer",
+    category: "building",
+    status: "IN DEV",
+    focus: "Retrieval-augmented generation",
+    privateSource: true,
+    updated: "Nov 2026",
+  },
+  {
+    slug: "pastyou",
+    title: "PastYou",
+    tagline:
+      "iOS fitness app where the competition is your past self — streaks and progress as a head-to-head.",
+    description:
+      "Health and fitness tracking framed against prior-you rather than against strangers.",
+    role: "Solo engineer",
+    category: "building",
+    status: "IN DEV",
+    focus: "iOS · Health",
+    privateSource: true,
+    updated: "Nov 2026",
   },
 ];
