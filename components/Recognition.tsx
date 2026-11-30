@@ -5,12 +5,7 @@ import { Section } from "./Section";
 
 export function Recognition() {
   return (
-    <Section
-      id="recognition"
-      index="05"
-      title="Recognition"
-      caption="Hackathon awards"
-    >
+    <Section id="recognition" index="05" title="Recognition">
       <div className="grid gap-4 sm:grid-cols-2">
         {recognition.map((item) => (
           <Link

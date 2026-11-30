@@ -17,9 +17,7 @@ function BuildingCard({ project }: { project: Project }) {
             fill
             sizes="(min-width: 1024px) 34vw, (min-width: 640px) 46vw, 100vw"
             className={
-              project.fit === "contain"
-                ? "object-contain p-4"
-                : "object-cover"
+              project.fit === "contain" ? "object-contain p-4" : "object-cover"
             }
           />
         ) : (
@@ -27,7 +25,10 @@ function BuildingCard({ project }: { project: Project }) {
         )}
 
         {project.status && (
-          <StatusPill status={project.status} className="absolute left-4 top-4" />
+          <StatusPill
+            status={project.status}
+            className="absolute left-4 top-4"
+          />
         )}
       </div>
 
@@ -92,12 +93,7 @@ function BuildingCard({ project }: { project: Project }) {
 
 export function Building() {
   return (
-    <Section
-      id="building"
-      index="03"
-      title="Building now"
-      caption="Current work — status always visible"
-    >
+    <Section id="building" index="03" title="Building now">
       <div className="grid gap-6 sm:grid-cols-2">
         {buildingProjects.map((project) => (
           <BuildingCard key={project.slug} project={project} />

@@ -1,58 +1,50 @@
+import Image from "next/image";
 import { GraduationCap, MapPin } from "lucide-react";
 import { education } from "@/data/experience";
-import { site } from "@/lib/site";
 import { Section } from "./Section";
 
 function Highlight({ children }: { children: React.ReactNode }) {
-  return (
-    <strong className="font-medium text-foreground">{children}</strong>
-  );
+  return <strong className="font-medium text-foreground">{children}</strong>;
 }
 
 export function About() {
   return (
-    <Section id="about" index="01" title="About" caption="Psychology → software">
+    <Section id="about" index="01" title="About">
       <div className="space-y-9">
-        {/* Same statement as my LinkedIn banner. */}
-        <div className="space-y-4">
-          <p className="text-3xl font-extrabold leading-[1.06] tracking-tight text-foreground md:text-5xl">
-            Software Engineer
-            <span className="mt-1 block text-brand">
-              Building AI-powered products
-            </span>
-          </p>
-
-          <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-            <span>Full-stack engineering</span>
-            <span aria-hidden="true" className="text-brand/50">
-              /
-            </span>
-            <span>Voice AI</span>
-            <span aria-hidden="true" className="text-brand/50">
-              /
-            </span>
-            <span>Agentic systems</span>
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/[0.08] px-3 py-1.5 text-xs font-medium text-foreground">
-            <span
+        {/* Same composition as my LinkedIn banner, minus the domain. */}
+        <div className="relative overflow-hidden rounded-xl border border-border bg-[#0b0b0b]">
+          <div className="absolute -bottom-12 left-6 hidden h-28 w-28 overflow-hidden rounded-full md:left-10 md:block md:h-40 md:w-40 xl:h-48 xl:w-48">
+            <Image
+              src="/headshot.webp"
+              alt=""
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-green-500"
+              fill
+              sizes="192px"
+              className="object-cover object-top"
             />
-            {site.availability}
-          </span>
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-brand/80">
-            {site.availabilityDetail}
-          </span>
+          </div>
+
+          <div className="flex flex-col items-end gap-1.5 px-6 pb-6 pt-7 text-right md:gap-2 md:px-10 md:pb-10 md:pt-9">
+            <p className="text-xl font-bold tracking-tight text-foreground md:text-[1.65rem] xl:text-[2.4rem]">
+              Software Engineer
+            </p>
+            <p className="text-[1.6rem] font-extrabold leading-[1.08] tracking-tight text-brand md:text-[2.125rem] xl:text-[2.75rem]">
+              Building AI-powered products
+            </p>
+            <p className="text-xs font-bold tracking-tight text-foreground md:text-base">
+              Full-stack engineering / Voice AI / Agentic systems
+            </p>
+            <p className="mt-11 text-xs font-bold tracking-tight text-brand md:mt-14 md:text-base">
+              MSWE @ UC Irvine
+            </p>
+          </div>
         </div>
 
         <div className="grid gap-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-10">
           <div className="max-w-prose space-y-4">
             <p className="text-[15px] leading-relaxed text-muted-foreground">
-              I engineer and ship <Highlight>AI-powered products</Highlight> that
-              simplify workflows and empower people.
+              I engineer and ship <Highlight>AI-powered products</Highlight>{" "}
+              that simplify workflows and empower people.
             </p>
 
             <p className="text-[15px] leading-relaxed text-muted-foreground">
@@ -60,13 +52,15 @@ export function About() {
               AI), a voice-first calendar assistant that turns natural
               conversation into real scheduling actions. After gathering user
               feedback, I’m reimagining it as a{" "}
-              <Highlight>Chrome extension</Highlight> to better integrate with how
-              people work.
+              <Highlight>Chrome extension</Highlight> to better integrate with
+              how people work.
             </p>
 
             <p className="text-[15px] leading-relaxed text-muted-foreground">
               I’m currently pursuing my{" "}
-              <Highlight>Master’s in Software Engineering at UC Irvine</Highlight>
+              <Highlight>
+                Master’s in Software Engineering at UC Irvine
+              </Highlight>
               , strengthening my fundamentals and collaborating with talented
               peers to build awesome software.
             </p>
@@ -85,7 +79,10 @@ export function About() {
 
           <div className="space-y-3 md:border-l md:border-border md:pl-8">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-              <GraduationCap className="h-4 w-4 text-brand" aria-hidden="true" />
+              <GraduationCap
+                className="h-4 w-4 text-brand"
+                aria-hidden="true"
+              />
               Education
             </h3>
 

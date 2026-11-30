@@ -7,7 +7,6 @@ export const site = {
   name: "Matthew Garcia",
   role: "Software Engineer",
   location: "Anaheim, CA",
-  availability: "Open to Summer 2027 SWE internships",
   availabilityDetail: "MSWE @ UC Irvine · Dec 2027",
   // Set these to enable the Résumé / Email buttons in the hero and contact section.
   email: null as string | null,

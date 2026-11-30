@@ -6,12 +6,7 @@ import { Section } from "./Section";
 
 export function Experience() {
   return (
-    <Section
-      id="experience"
-      index="04"
-      title="Experience"
-      caption="2 internships · App Store release · 1,000+ users served"
-    >
+    <Section id="experience" index="04" title="Experience">
       <div className="space-y-8">
         {experience.map((job, index) => (
           <div
@@ -23,7 +18,9 @@ export function Experience() {
                 <h3 className="text-[15px] font-semibold leading-snug text-foreground">
                   {job.role}
                 </h3>
-                <p className="text-sm font-semibold text-brand">{job.company}</p>
+                <p className="text-sm font-semibold text-brand">
+                  {job.company}
+                </p>
                 <p className="flex items-center gap-1 font-mono text-[10.5px] text-muted-foreground/70">
                   <MapPin className="h-3 w-3" aria-hidden="true" />
                   {job.location}
@@ -63,7 +60,10 @@ export function Experience() {
                         >
                           <Trophy className="h-2.5 w-2.5" aria-hidden="true" />
                           {job.award}
-                          <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
+                          <ArrowUpRight
+                            className="h-2.5 w-2.5"
+                            aria-hidden="true"
+                          />
                         </Link>
                       ) : (
                         <span className="inline-flex items-center gap-1 rounded-full border border-yellow-500/40 bg-yellow-500/10 px-2 py-0.5 text-[10px] font-medium text-yellow-500">
@@ -81,7 +81,10 @@ export function Experience() {
                         className="inline-flex items-center gap-1 rounded-full border border-border bg-background/50 px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground"
                       >
                         {link.label}
-                        <ArrowUpRight className="h-2.5 w-2.5" aria-hidden="true" />
+                        <ArrowUpRight
+                          className="h-2.5 w-2.5"
+                          aria-hidden="true"
+                        />
                       </Link>
                     ))}
                   </div>

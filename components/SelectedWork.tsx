@@ -6,12 +6,7 @@ export function SelectedWork() {
   const [featured, ...rest] = clientProjects;
 
   return (
-    <Section
-      id="work"
-      index="02"
-      title="Selected work"
-      caption="Shipped for clients and community"
-    >
+    <Section id="work" index="02" title="Selected work">
       <div className="space-y-6">
         <FeaturedWork project={featured} priority />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
