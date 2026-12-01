@@ -26,7 +26,7 @@ export function SiteNav() {
         if (top <= marker) current = el.id;
       }
 
-      // At the very bottom, force the last section so Contact can win.
+      // At the very bottom, force the last section so it can win.
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
         current = els[els.length - 1].id;
       }

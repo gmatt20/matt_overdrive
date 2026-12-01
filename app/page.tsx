@@ -1,6 +1,5 @@
 import { About } from "@/components/About";
 import { Building } from "@/components/Building";
-import { Contact } from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import { Experience } from "@/components/Experience";
@@ -21,7 +20,6 @@ export default function MattOverdrive() {
               <Building />
               <Experience />
               <Recognition />
-              <Contact />
             </div>
           </main>
         </div>

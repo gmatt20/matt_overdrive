@@ -8,7 +8,7 @@ export const site = {
   role: "Software Engineer",
   location: "Anaheim, CA",
   availabilityDetail: "MSWE @ UC Irvine · Dec 2027",
-  // Set these to enable the Résumé / Email buttons in the hero and contact section.
+  // Set these to enable the Résumé / Email buttons in the hero.
   email: null as string | null,
   resumeUrl: null as string | null,
 
@@ -30,5 +30,4 @@ export const nav = [
   { label: "Building", href: "#building" },
   { label: "Experience", href: "#experience" },
   { label: "Recognition", href: "#recognition" },
-  { label: "Contact", href: "#contact" },
 ] as const;

@@ -8,9 +8,32 @@ import { IdentityBanner } from "./IdentityBanner";
 import { SiteNav } from "./SiteNav";
 
 export default function Hero() {
-  const primaryHref = site.resumeUrl ?? "#contact";
-  const primaryLabel = site.resumeUrl ? "Résumé" : "Get in touch";
-  const PrimaryIcon = site.resumeUrl ? FileDown : Mail;
+  // Résumé first, then email, then LinkedIn — never a dead anchor.
+  const primary = site.resumeUrl
+    ? {
+        href: site.resumeUrl,
+        label: "Résumé",
+        icon: FileDown,
+        external: false,
+        download: true,
+      }
+    : site.email
+      ? {
+          href: `mailto:${site.email}`,
+          label: "Email",
+          icon: Mail,
+          external: false,
+          download: false,
+        }
+      : {
+          href: site.linkedin,
+          label: "Get in touch",
+          icon: Mail,
+          external: true,
+          download: false,
+        };
+
+  const PrimaryIcon = primary.icon;
 
   return (
     <aside className="flex flex-col border-b border-border pb-10 pt-10 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:py-14">
@@ -23,18 +46,21 @@ export default function Hero() {
 
         <div className="flex flex-wrap items-center gap-2">
           <Link
-            href={primaryHref}
+            href={primary.href}
             className={cn(
               buttonVariants({ size: "sm" }),
               "gap-1.5 bg-brand text-background hover:bg-brand/90",
             )}
-            {...(site.resumeUrl ? { download: true } : {})}
+            {...(primary.external
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            {...(primary.download ? { download: true } : {})}
           >
             <PrimaryIcon className="h-3.5 w-3.5" aria-hidden="true" />
-            {primaryLabel}
+            {primary.label}
           </Link>
 
-          {site.email && (
+          {site.email && site.resumeUrl && (
             <Link
               href={`mailto:${site.email}`}
               className={buttonVariants({ variant: "outline", size: "sm" })}
@@ -52,15 +78,18 @@ export default function Hero() {
           >
             <SiGithub aria-hidden="true" />
           </Link>
-          <Link
-            href={site.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className={buttonVariants({ variant: "outline", size: "icon-sm" })}
-          >
-            <SiLinkedin aria-hidden="true" />
-          </Link>
+
+          {!primary.external && (
+            <Link
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className={buttonVariants({ variant: "outline", size: "icon-sm" })}
+            >
+              <SiLinkedin aria-hidden="true" />
+            </Link>
+          )}
         </div>
 
         <p className="flex items-center gap-1.5 font-mono text-[10.5px] tracking-wide text-muted-foreground/70">
