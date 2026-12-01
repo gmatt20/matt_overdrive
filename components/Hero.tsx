@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { FileDown, Mail, MapPin } from "lucide-react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
+import { IdentityBanner } from "./IdentityBanner";
 import { SiteNav } from "./SiteNav";
 
 export default function Hero() {
@@ -13,22 +13,13 @@ export default function Hero() {
   const PrimaryIcon = site.resumeUrl ? FileDown : Mail;
 
   return (
-    <aside className="flex flex-col justify-between border-b border-border pb-10 pt-12 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:py-16">
-      <div className="space-y-7">
-        <div className="flex items-center gap-4">
-          <Avatar className="h-16 w-16 border border-border bg-muted">
-            <AvatarImage src="/headshot.webp" alt={site.name} />
-            <AvatarFallback>MG</AvatarFallback>
-          </Avatar>
-          <div className="space-y-1.5">
-            <h1 className="text-[26px] font-extrabold leading-none tracking-tight text-foreground">
-              Matthew Garcia
-            </h1>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-brand">
-              {site.role}
-            </p>
-          </div>
-        </div>
+    <aside className="flex flex-col justify-between border-b border-border pb-10 pt-10 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:py-14">
+      <div className="space-y-6">
+        <h1 className="text-2xl font-extrabold leading-none tracking-tight text-foreground">
+          Matthew Garcia
+        </h1>
+
+        <IdentityBanner />
 
         <div className="flex flex-wrap items-center gap-2">
           <Link
