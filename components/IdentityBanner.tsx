@@ -1,13 +1,13 @@
 import Image from "next/image";
 
 /**
- * My LinkedIn banner, unboxed: headshot on the left, statement right-aligned
- * beside it. Full width below lg where the sidebar is the page header.
+ * My LinkedIn banner, unboxed and stacked: headshot, then the statement
+ * left-aligned underneath so it can use the full width of the rail.
  */
 export function IdentityBanner() {
   return (
-    <div className="flex items-end gap-4 md:gap-6 lg:gap-5 xl:gap-6">
-      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-border bg-muted md:h-24 md:w-24 lg:h-24 lg:w-24 xl:h-28 xl:w-28">
+    <div className="space-y-5 md:space-y-6 lg:space-y-5">
+      <div className="relative h-20 w-20 overflow-hidden rounded-full border border-border bg-muted md:h-28 md:w-28 lg:h-24 lg:w-24 xl:h-28 xl:w-28">
         <Image
           src="/headshot.webp"
           alt="Matthew Garcia"
@@ -17,17 +17,17 @@ export function IdentityBanner() {
         />
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col items-end gap-1.5 text-right">
-        <p className="text-[13px] font-bold tracking-tight text-foreground md:text-[15px] lg:text-[13px] xl:text-sm">
+      <div className="flex flex-col items-start gap-1.5 text-left">
+        <p className="text-sm font-bold tracking-tight text-foreground md:text-xl lg:text-base xl:text-lg">
           Software Engineer
         </p>
-        <p className="text-[1.15rem] font-extrabold leading-[1.1] tracking-tight text-brand md:text-[1.75rem] lg:text-[1.09rem] xl:text-[1.25rem]">
+        <p className="text-[1.35rem] font-extrabold leading-[1.08] tracking-tight text-brand md:text-[2rem] lg:text-2xl xl:text-[1.75rem]">
           Building AI-powered products
         </p>
-        <p className="text-[10px] font-bold leading-snug tracking-tight text-foreground md:text-[11px] lg:text-[10px] xl:text-[10.5px]">
+        <p className="text-[11px] font-bold leading-snug tracking-tight text-foreground md:text-[13px] lg:text-xs xl:text-[13px]">
           Full-stack engineering / Voice AI / Agentic systems
         </p>
-        <p className="mt-3 text-[10px] font-bold tracking-tight text-brand md:mt-4 md:text-[11px] lg:mt-3 lg:text-[10px] xl:text-[10.5px]">
+        <p className="mt-3 text-[11px] font-bold tracking-tight text-brand md:mt-4 md:text-[13px] lg:mt-3 lg:text-xs xl:text-[13px]">
           MSWE @ UC Irvine
         </p>
       </div>
