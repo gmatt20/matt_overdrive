@@ -54,20 +54,18 @@ export function About() {
               key={school.school}
               className="rounded-lg border border-border bg-card/60 p-4 transition-colors hover:border-brand/40"
             >
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="text-sm font-semibold text-foreground">
-                  {school.school}
-                </p>
-                <span className="shrink-0 font-mono text-[10px] tracking-wide text-muted-foreground/65">
-                  {school.period}
-                </span>
-              </div>
+              <p className="text-sm font-semibold text-foreground">
+                {school.school}
+              </p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {school.degree}
               </p>
-              <p className="mt-2 flex items-center gap-1 font-mono text-[10px] text-muted-foreground/65">
-                <MapPin className="h-2.5 w-2.5" aria-hidden="true" />
-                {school.location}
+              <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] text-muted-foreground/65">
+                <span>{school.period}</span>
+                <span className="flex items-center gap-1">
+                  <MapPin className="h-2.5 w-2.5" aria-hidden="true" />
+                  {school.location}
+                </span>
               </p>
             </div>
           ))}

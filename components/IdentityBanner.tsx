@@ -1,36 +1,33 @@
 import Image from "next/image";
 
 /**
- * My LinkedIn banner, recreated: right-aligned statement with the headshot
- * sitting bottom-left, clipped by the panel edge.
- *
- * Full width below lg (where the sidebar is the page header) and scaled down
- * inside the 290px desktop rail.
+ * My LinkedIn banner, unboxed: headshot on the left, statement right-aligned
+ * beside it. Full width below lg where the sidebar is the page header.
  */
 export function IdentityBanner() {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-border bg-[#0b0b0b]">
-      <div className="absolute -bottom-6 left-4 h-20 w-20 overflow-hidden rounded-full md:-bottom-10 md:left-6 md:h-32 md:w-32 lg:-bottom-6 lg:left-3.5 lg:h-[72px] lg:w-[72px]">
+    <div className="flex items-end gap-4 md:gap-6 lg:gap-5 xl:gap-6">
+      <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border border-border bg-muted md:h-24 md:w-24 lg:h-24 lg:w-24 xl:h-28 xl:w-28">
         <Image
           src="/headshot.webp"
           alt="Matthew Garcia"
           fill
-          sizes="(min-width: 768px) 128px, 80px"
+          sizes="112px"
           className="object-cover object-top"
         />
       </div>
 
-      <div className="flex flex-col items-end gap-1 px-4 pb-4 pt-4 text-right md:gap-1.5 md:px-6 md:pb-6 md:pt-6 lg:gap-1 lg:px-4 lg:pb-4 lg:pt-4">
-        <p className="text-sm font-bold tracking-tight text-foreground md:text-2xl lg:text-[13.5px]">
+      <div className="flex min-w-0 flex-1 flex-col items-end gap-1.5 text-right">
+        <p className="text-[13px] font-bold tracking-tight text-foreground md:text-[15px] lg:text-[13px] xl:text-sm">
           Software Engineer
         </p>
-        <p className="text-[1.05rem] font-extrabold leading-[1.1] tracking-tight text-brand md:text-[2rem] lg:text-[1.09rem]">
+        <p className="text-[1.15rem] font-extrabold leading-[1.1] tracking-tight text-brand md:text-[1.75rem] lg:text-[1.09rem] xl:text-[1.25rem]">
           Building AI-powered products
         </p>
-        <p className="text-[10px] font-bold leading-snug tracking-tight text-foreground md:text-sm lg:text-[10.5px]">
+        <p className="text-[10px] font-bold leading-snug tracking-tight text-foreground md:text-[11px] lg:text-[10px] xl:text-[10.5px]">
           Full-stack engineering / Voice AI / Agentic systems
         </p>
-        <p className="mt-5 text-[10px] font-bold tracking-tight text-brand md:mt-10 md:text-sm lg:mt-5 lg:text-[10.5px]">
+        <p className="mt-3 text-[10px] font-bold tracking-tight text-brand md:mt-4 md:text-[11px] lg:mt-3 lg:text-[10px] xl:text-[10.5px]">
           MSWE @ UC Irvine
         </p>
       </div>

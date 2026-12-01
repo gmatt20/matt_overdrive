@@ -10,8 +10,8 @@ import { SelectedWork } from "@/components/SelectedWork";
 export default function MattOverdrive() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto max-w-[1180px] px-5 md:px-8">
-        <div className="lg:grid lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-16 xl:gap-24">
+      <div className="mx-auto max-w-[1240px] px-5 md:px-8">
+        <div className="lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[420px_minmax(0,1fr)] xl:gap-14">
           <Hero />
 
           <main className="pb-16 pt-16 lg:py-16">

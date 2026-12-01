@@ -13,9 +13,9 @@ export default function Hero() {
   const PrimaryIcon = site.resumeUrl ? FileDown : Mail;
 
   return (
-    <aside className="flex flex-col justify-between border-b border-border pb-10 pt-10 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:py-14">
+    <aside className="flex flex-col border-b border-border pb-10 pt-10 lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:py-14">
       <div className="space-y-6">
-        <h1 className="text-2xl font-extrabold leading-none tracking-tight text-foreground">
+        <h1 className="text-2xl font-extrabold leading-none tracking-tight text-foreground lg:text-3xl">
           Matthew Garcia
         </h1>
 
@@ -69,7 +69,7 @@ export default function Hero() {
         </p>
       </div>
 
-      <div className="mt-10 lg:mt-0">
+      <div className="mt-10">
         <SiteNav />
       </div>
     </aside>
