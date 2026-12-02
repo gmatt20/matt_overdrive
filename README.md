@@ -11,7 +11,7 @@ student at UC Irvine, seeking Summer 2027 software engineering internships.
 - **Selected work** — shipped client and community projects, led by
   [UniConnect](https://uniconnect.social) (live on the App Store).
 - **Building now** — current work in the open: Tonavo, AgentFlow, Sophron,
-  PastYou. Status badges and last-updated dates instead of dead links.
+  PastYou, with status badges instead of dead links.
 - **Experience** — internships, teaching, and an open-source contribution.
 - **Recognition** — two hackathon wins, with links to the projects behind them.
 

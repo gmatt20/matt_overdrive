@@ -18,22 +18,15 @@ export type ProjectStatus = "LIVE" | "TESTFLIGHT" | "PRIVATE BETA" | "IN DEV";
 export interface Project {
   slug: string;
   title: string;
-  /** One sentence, ≤ 20 words. Shown everywhere. */
-  tagline: string;
-  /** Optional second sentence for the featured layout. */
-  description?: string;
-  role: string;
+  /** Main-branch description, verbatim. */
+  description: string;
+  role?: string;
   period?: string;
   category: ProjectCategory;
 
-  /** building only */
   status?: ProjectStatus;
-  focus?: string;
-  privateSource?: boolean;
-  updated?: string;
 
   stack?: TechItem[];
-  impact?: string[];
   image?: StaticImageData | string;
   href?: string;
   links?: ProjectLink[];

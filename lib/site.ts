@@ -18,8 +18,7 @@ export const site = {
   /** Shown in the experience section. Add the PR link once it exists. */
   openSource: {
     project: "OpenCode",
-    summary:
-      "Submitted a pull request to the open-source AI coding agent, working inside an unfamiliar TypeScript monorepo.",
+    summary: "Submitted a pull request to the OpenCode AI coding agent.",
     href: null as string | null,
   },
 } as const;

@@ -19,9 +19,10 @@ export function About() {
           <p className="text-[15px] leading-relaxed text-muted-foreground">
             I built and shipped <Highlight>Tonavo</Highlight> (formerly Bravo AI),
             a voice-first calendar assistant that turns natural conversation into
-            real scheduling actions. After gathering user feedback, I’m
-            reimagining it as a <Highlight>Chrome extension</Highlight> to better
-            integrate with how people work.
+            real scheduling actions. It started as a web app, became a{" "}
+            <Highlight>Chrome extension</Highlight> to sit where people actually
+            work, and is now being rebuilt as a{" "}
+            <Highlight>native Swift app for macOS</Highlight>.
           </p>
 
           <p className="text-[15px] leading-relaxed text-muted-foreground">
@@ -36,6 +37,14 @@ export function About() {
             <Highlight>background in psychology</Highlight>. I believe great
             software starts with understanding people, and I strive to put users
             at the center of every engineering decision.
+          </p>
+
+          <p className="rounded-lg border border-brand/20 bg-brand/[0.06] px-3 py-2.5 text-[15px] leading-relaxed text-muted-foreground">
+            I’m currently seeking{" "}
+            <span className="font-medium text-brand">
+              Summer 2027 Software Engineering internship
+            </span>{" "}
+            opportunities.
           </p>
 
           <p className="pt-1 font-mono text-[11px] tracking-wide text-muted-foreground/60">

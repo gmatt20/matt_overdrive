@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { buildingProjects } from "@/data/projects";
 import { Project } from "@/types/Project";
 import { ProjectPlate, Stack, StatusPill } from "./ProjectBits";
@@ -8,8 +8,8 @@ import { Section } from "./Section";
 
 function BuildingCard({ project }: { project: Project }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-brand/40">
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-muted/20">
+    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-brand/40">
+      <div className="relative min-h-[200px] flex-1 overflow-hidden border-b border-border bg-muted/20">
         {project.image ? (
           <Image
             src={project.image}
@@ -33,58 +33,28 @@ function BuildingCard({ project }: { project: Project }) {
       </div>
 
       <div className="flex flex-1 flex-col gap-3.5 p-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <h3 className="text-lg font-semibold tracking-tight text-foreground">
-            {project.title}
-          </h3>
-          {project.updated && (
-            <span className="shrink-0 font-mono text-[10px] tracking-wide text-muted-foreground/65">
-              {project.updated}
-            </span>
-          )}
-        </div>
+        <h3 className="text-lg font-semibold tracking-tight text-foreground">
+          {project.title}
+        </h3>
 
         <p className="text-sm leading-relaxed text-muted-foreground">
-          {project.tagline}
+          {project.description}
         </p>
 
-        {project.description && (
-          <p className="text-[13px] leading-relaxed text-muted-foreground/75">
-            {project.description}
-          </p>
-        )}
-
         <div className="mt-auto space-y-3 pt-2">
-          {project.stack ? (
-            <Stack items={project.stack} />
-          ) : (
-            !project.image &&
-            project.focus && (
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-brand/80">
-                {project.focus}
-              </p>
-            )
-          )}
+          {project.stack && <Stack items={project.stack} />}
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            {project.href && (
-              <Link
-                href={project.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-[11px] tracking-wide text-brand transition-colors hover:text-foreground"
-              >
-                Open
-                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-              </Link>
-            )}
-            {project.privateSource && (
-              <span className="inline-flex items-center gap-1 font-mono text-[10px] tracking-wide text-muted-foreground/70">
-                <Lock className="h-2.5 w-2.5" aria-hidden="true" />
-                Source private
-              </span>
-            )}
-          </div>
+          {project.href && (
+            <Link
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-[11px] tracking-wide text-brand transition-colors hover:text-foreground"
+            >
+              Open
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
     </article>
@@ -99,11 +69,6 @@ export function Building() {
           <BuildingCard key={project.slug} project={project} />
         ))}
       </div>
-
-      <p className="text-[13px] leading-relaxed text-muted-foreground/75">
-        Everything here is built solo. Source stays private while it is in
-        development — ask and I will walk you through the architecture.
-      </p>
     </Section>
   );
 }

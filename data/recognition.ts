@@ -13,7 +13,7 @@ export const recognition: Recognition[] = [
     event: "SF Hacks 2026",
     project: "EcoMind",
     summary:
-      "A Chrome and VS Code extension pair that audits LLM usage in real time and puts a number on the energy, water, and CO₂ behind each query.",
+      "A full-stack energy-optimization suite (Chrome extension, VS Code extension, and dashboard) that audits LLM usage in real time — quantifying the energy, water, and CO₂ cost of AI queries. Built with a team of three in a single hackathon weekend.",
     href: "https://www.eco-mind.tech/",
   },
   {
@@ -21,7 +21,7 @@ export const recognition: Recognition[] = [
     event: "SB Hacks 2026",
     project: "GradeMeIn",
     summary:
-      "An anti-AI-plagiarism LMS with a voice agent that interviews students about their submission to verify authorship. Built in 24 hours.",
+      "We built an anti-AI plagiarism detection tool in 24 hours. I engineered the frontend-to-backend infrastructure and utilized Vultr cloud instances.",
     href: "https://devpost.com/software/grademein/",
   },
 ];

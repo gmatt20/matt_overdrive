@@ -9,30 +9,28 @@ export interface ExperienceEntry {
   links?: { label: string; href: string }[];
 }
 
-/**
- * Reverse-chronological, like a résumé. The weakest role (teaching) is
- * deliberately trimmed to two bullets so it cannot dominate the section.
- */
 export const experience: ExperienceEntry[] = [
   {
     role: "STEAM Instructor",
     company: "Dreams for Schools",
-    period: "Aug 2026 – Present",
+    period: "Aug 2026 - Present",
     location: "Santa Ana, CA",
     bullets: [
-      "Teach Arduino programming, block-based coding, and computational thinking to classrooms of 20+ elementary students across Orange County.",
-      "Adapt technical concepts into age-appropriate, project-based lessons for fast-paced classrooms.",
+      "Deliver hands-on STEAM education with a team of 2+ STEAM instructors to classrooms of 20+ elementary school students across Orange County, introducing foundational programming and engineering concepts through interactive, project-based learning.",
+      "Teach Arduino programming, block-based coding, computational thinking, and introductory engineering principles, guiding students through activities that encourage creativity, problem-solving, and technical curiosity.",
+      "Develop classroom leadership, public speaking, and instructional communication skills by managing fast-paced classroom activities, engaging diverse learners, and adapting complex technical concepts into accessible, age-appropriate lessons.",
     ],
   },
   {
     role: "Lead Development Intern",
     company: "UniConnect",
-    period: "Feb – May 2026",
+    period: "Feb 2026 - May 2026",
     location: "Remote",
     bullets: [
-      "Shipped a Next.js content platform used by 5+ admins and 9 vendors to manage app content independently, removing the need for Supabase access or developer help.",
-      "Built an admin dashboard tracking 10+ product metrics — users, posts, retention, demographics — so the team could read product health at a glance.",
-      "Enforced Supabase row-level security so each of 9 vendors can only read and write their own data.",
+      "Shipped a web-based content management platform using Next.js as the full-stack framework, used by a team of 5+ admins and 9 vendors to independently manage business data and content displayed in the mobile application, eliminating the need for Supabase access or developer assistance.",
+      "Developed an administrative dashboard to monitor 10+ metrics (e.g. user/posts counts, retention rate, aggregated user demographics) allowing a team of 5+ admins to observe user demographic patterns and mobile application performance health.",
+      "Enabled admins to perform content moderation actions (e.g. create, read, update, delete, and give warnings) on inappropriate users and posts flagged by user reports.",
+      "Engineered a vendor portal allowing 9 Santa Barbara vendors to publish promotional deals and market directly to UC Santa Barbara students on the iOS app while enforcing row-level security policies on Supabase to ensure vendors can only view their own data.",
     ],
     links: [
       { label: "Live site", href: "https://uniconnect.social" },
@@ -45,11 +43,12 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Team Lead",
     company: "Podium Education",
-    period: "Aug 2025 – Apr 2026",
+    period: "Aug 2025 - Apr 2026",
     location: "Remote",
     bullets: [
-      "Taught agentic software development with Claude Code and Lovable to cohorts of 200+ students across U.S. universities.",
-      "Mentored students in HTML, CSS, JavaScript, and Git/GitHub debugging, and reviewed their projects against course requirements.",
+      "Supported cohorts of 200+ students across U.S. universities, collaborating with team leads and industry instructors to deliver world-class and in-demand technical instruction in web development, data analytics, A/B testing, marketing, etc.",
+      "Taught agentic software development using Claude Code and Lovable to 200+ students across academic disciplines and mentored students in HTML, CSS, JavaScript, and Git/GitHub debugging.",
+      "Evaluated and graded student projects against course requirements, providing actionable feedback on technical implementations and project quality.",
     ],
     award: "Breakout Star",
     awardHref:
@@ -58,12 +57,13 @@ export const experience: ExperienceEntry[] = [
   {
     role: "Frontend Software Engineer",
     company: "ACM @ UCR",
-    period: "Jan – Dec 2025",
+    period: "Jan 2025 - Dec 2025",
     location: "Riverside, CA",
     bullets: [
-      "Shipped 3 production Next.js sites used by 1,000+ students and faculty.",
-      "Cut contentful paint across all three by auditing PageSpeed and converting image assets to WebP.",
-      "Turned Figma designs into responsive, reusable components adopted by a team of 5+ engineers.",
+      "Delivered 3 deployed Next.js web applications (Taekwondo @ UCR, ACM Atlas, AI Student Collective @ UCR) used by 1000+ students and faculty to help student organizations establish an online presence across a year.",
+      "Improved site performance by diagnosing speed performance on Google PageSpeed and utilizing CloudConvert to manually migrate images to WebP format, cutting contentful paint time across all 3 web applications.",
+      "Translated Figma designs into mobile-responsive reusable components, informed by React’s best practices, enabling a team of 5+ engineers to reuse them and build on top of completed pages.",
+      "Maintained code quality across 3 codebases by following each unique team’s best practices and using team-built automated ESLint/Prettier while participating in weekly peer code reviews, ensuring 0 Git merge conflicts and 0 compilation bugs.",
     ],
     links: [{ label: "Live site", href: "https://acm.cs.ucr.edu/" }],
   },
@@ -81,12 +81,12 @@ export const education: EducationEntry[] = [
     school: "UC Irvine",
     degree: "M.S. Software Engineering",
     location: "Irvine, CA",
-    period: "Sep 2026 – Dec 2027",
+    period: "Sept 2026 - Dec 2027",
   },
   {
     school: "UC Riverside",
     degree: "B.A. Psychology",
     location: "Riverside, CA",
-    period: "Conferred Jun 2026",
+    period: "Conferred June 2026",
   },
 ];

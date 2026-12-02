@@ -8,15 +8,17 @@ import {
   SiApple,
   SiClaude,
   SiDeepgram,
+  SiDrizzle,
   SiFigma,
-  SiGooglecalendar,
   SiNextdotjs,
   SiStripe,
   SiSupabase,
+  SiSwift,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
 } from "react-icons/si";
+import { Database } from "lucide-react";
 import { Project } from "@/types/Project";
 
 /** Shipped, verifiable work — leads the page. */
@@ -24,14 +26,11 @@ export const clientProjects: Project[] = [
   {
     slug: "uniconnect",
     title: "UniConnect",
-    tagline:
-      "A two-sided platform for a live iOS campus-events app: admin dashboard, vendor portal, and marketing site.",
     description:
-      "Built during a lead development internship. Admins moderate content and read analytics; vendors publish deals for UC Santa Barbara students under Supabase row-level security.",
+      "A two-sided platform for a live iOS campus-events app — an admin dashboard and a vendor portal (9 Santa Barbara businesses onboarded) on Supabase, plus the Next.js marketing site.",
     role: "Lead Development Intern",
-    period: "Feb – May 2026",
+    period: "Feb 2026 - May 2026",
     category: "client",
-    impact: ["9 vendors onboarded", "5+ admins", "App Store"],
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Supabase", icon: SiSupabase },
@@ -50,12 +49,11 @@ export const clientProjects: Project[] = [
   {
     slug: "acm",
     title: "ACM @ UCR",
-    tagline:
-      "Official site for UCR’s largest computer science club, serving 1,000+ active members.",
+    description:
+      "The official website for UCR's largest Computer Science club. I worked in a frontend development team to serve over 1,000 active student members.",
     role: "Frontend Software Engineer",
-    period: "2025",
+    period: "Jan 2025 - Dec 2025",
     category: "client",
-    impact: ["1,000+ members"],
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "TypeScript", icon: SiTypescript },
@@ -68,10 +66,8 @@ export const clientProjects: Project[] = [
   {
     slug: "aisc",
     title: "AI Student Collective",
-    tagline:
-      "Resource hub for UCR’s AI community — events, projects, and onboarding in one place.",
-    role: "Frontend Engineer",
-    period: "2025",
+    description:
+      "A central resource hub for AI students at UCR. Built it with an awesome frontend team.",
     category: "client",
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
@@ -85,10 +81,8 @@ export const clientProjects: Project[] = [
   {
     slug: "tkd",
     title: "TKD @ UCR",
-    tagline:
-      "Official site for the UCR Taekwondo team, built for fast loads and small screens.",
-    role: "Frontend Engineer",
-    period: "2025",
+    description:
+      "The official website for UCR Taekwondo team. Focused on fast load times and mobile responsiveness.",
     category: "client",
     stack: [
       { name: "Next.js", icon: SiNextdotjs },
@@ -101,30 +95,23 @@ export const clientProjects: Project[] = [
   },
 ];
 
-/**
- * What I'm working on now. Status is always visible — no dead cards.
- * TODO: add real stack chips as each project gets a public surface.
- */
+/** What I'm working on now. */
 export const buildingProjects: Project[] = [
   {
     slug: "tonavo",
     title: "Tonavo",
-    tagline:
-      "Voice-first scheduling agent that turns a spoken conversation into real calendar changes.",
     description:
-      "Solo-built end to end: a real-time Deepgram voice pipeline, LLM intent parsing, two-way Google Calendar sync, and Stripe billing.",
-    role: "Solo engineer",
+      "A live, voice-first AI calendar assistant built solo end-to-end: a real-time Deepgram voice pipeline, LLM command parsing, two-way Google Calendar sync, and Stripe billing. It started as a web app, became a Chrome extension, and is now a native Swift app for macOS.",
     category: "building",
     status: "LIVE",
-    focus: "Voice agents · Scheduling",
-    privateSource: true,
-    updated: "Nov 2026",
     stack: [
       { name: "Deepgram", icon: SiDeepgram },
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Claude", icon: SiClaude },
-      { name: "Calendar", icon: SiGooglecalendar },
       { name: "Stripe", icon: SiStripe },
+      { name: "Neon", icon: Database },
+      { name: "Drizzle", icon: SiDrizzle },
+      { name: "Swift", icon: SiSwift },
     ],
     image: bravo,
     fit: "contain",
@@ -133,43 +120,23 @@ export const buildingProjects: Project[] = [
   {
     slug: "agentflow",
     title: "AgentFlow",
-    tagline:
-      "Orchestration engine for multi-agent LLM workflows — typed tool contracts, retries, and runs you can actually debug.",
-    description:
-      "In development. The goal is agent runs that are inspectable step by step instead of a black box.",
-    role: "Solo engineer",
+    description: "AI orchestration engine, currently in development.",
     category: "building",
     status: "IN DEV",
-    focus: "Agent orchestration",
-    privateSource: true,
-    updated: "Nov 2026",
   },
   {
     slug: "sophron",
     title: "Sophron",
-    tagline:
-      "AI journaling that remembers — retrieval over your own entries turns months of writing into context.",
     description:
-      "Instead of generic advice, it resurfaces what you already wrote and points at the patterns across it.",
-    role: "Solo engineer",
+      "AI-powered journaling platform built on retrieval-augmented generation.",
     category: "building",
     status: "IN DEV",
-    focus: "Retrieval-augmented generation",
-    privateSource: true,
-    updated: "Nov 2026",
   },
   {
     slug: "pastyou",
     title: "PastYou",
-    tagline:
-      "iOS fitness app where the competition is your past self — streaks and progress as a head-to-head.",
-    description:
-      "Health and fitness tracking framed against prior-you rather than against strangers.",
-    role: "Solo engineer",
+    description: "Fitness and health app for iOS.",
     category: "building",
     status: "IN DEV",
-    focus: "iOS · Health",
-    privateSource: true,
-    updated: "Nov 2026",
   },
 ];

@@ -54,52 +54,32 @@ export function FeaturedWork({
 
       <div className="grid gap-8 p-7 md:grid-cols-[1.55fr_1fr] md:gap-10 md:p-9">
         <div className="space-y-4">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-brand/90">
-            <span>{project.role}</span>
-            {project.period && (
-              <>
-                <span aria-hidden="true" className="text-brand/40">
-                  ·
+          {(project.role || project.period) && (
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-brand/90">
+              {project.role && <span>{project.role}</span>}
+              {project.period && (
+                <span className="text-brand/70">
+                  {project.role && (
+                    <span aria-hidden="true" className="mr-2 text-brand/40">
+                      ·
+                    </span>
+                  )}
+                  {project.period}
                 </span>
-                <span className="text-brand/70">{project.period}</span>
-              </>
-            )}
-          </p>
+              )}
+            </p>
+          )}
 
           <h3 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
             {project.title}
           </h3>
 
           <p className="max-w-prose text-[15px] leading-relaxed text-muted-foreground">
-            {project.tagline}
+            {project.description}
           </p>
-
-          {project.description && (
-            <p className="max-w-prose text-sm leading-relaxed text-muted-foreground/75">
-              {project.description}
-            </p>
-          )}
         </div>
 
         <div className="flex flex-col gap-6 md:border-l md:border-border md:pl-8">
-          {project.impact && project.impact.length > 0 && (
-            <div className="space-y-2">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/60">
-                Outcome
-              </p>
-              <ul className="flex flex-wrap gap-2">
-                {project.impact.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-md border border-border bg-background/40 px-2 py-1 font-mono text-[10.5px] text-foreground/75"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
           {project.stack && project.stack.length > 0 && (
             <div className="space-y-2">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/60">
@@ -140,11 +120,13 @@ export function WorkTile({ project }: { project: Project }) {
           <h3 className="text-sm font-semibold text-foreground">
             {project.title}
           </h3>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-brand/80">
-            {project.role}
-          </p>
+          {project.role && (
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-brand/80">
+              {project.role}
+            </p>
+          )}
           <p className="pt-1 text-xs leading-relaxed text-muted-foreground">
-            {project.tagline}
+            {project.description}
           </p>
         </div>
         <ArrowUpRight
