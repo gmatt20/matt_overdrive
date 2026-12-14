@@ -1,17 +1,21 @@
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Trophy } from "lucide-react";
 import { experience } from "@/data/experience";
-import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { Section } from "./Section";
 
 export function Experience() {
   return (
-    <Section id="experience" index="04" title="Experience">
+    <Section id="experience" index="02" title="Experience">
       <div className="space-y-8">
         {experience.map((job, index) => (
           <div
             key={`${job.company}-${job.role}`}
-            className={index > 0 ? "border-t border-border/70 pt-8" : undefined}
+            id={`exp-${job.company.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+            className={cn(
+              "scroll-mt-24 rounded-lg",
+              index > 0 && "border-t border-border/70 pt-8",
+            )}
           >
             <div className="grid gap-x-10 gap-y-4 md:grid-cols-[minmax(0,0.85fr)_minmax(0,2fr)]">
               <div className="space-y-1.5">
@@ -93,29 +97,6 @@ export function Experience() {
             </div>
           </div>
         ))}
-      </div>
-
-      <div className="rounded-lg border border-border bg-card/60 p-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand/80">
-          Open source
-        </p>
-        <h3 className="mt-2 text-sm font-semibold text-foreground">
-          {site.openSource.project}
-        </h3>
-        <p className="mt-1 max-w-prose text-sm leading-relaxed text-muted-foreground">
-          {site.openSource.summary}
-        </p>
-        {site.openSource.href && (
-          <Link
-            href={site.openSource.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-brand transition-colors hover:text-foreground"
-          >
-            View pull request
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-          </Link>
-        )}
       </div>
     </Section>
   );

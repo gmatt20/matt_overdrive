@@ -1,5 +1,36 @@
+import Link from "next/link";
+import { ArrowUpRight, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ProjectStatus, TechItem } from "@/types/Project";
+import { ProjectAward, ProjectStatus, TechItem } from "@/types/Project";
+
+export function AwardBadge({ award }: { award: ProjectAward }) {
+  const body = (
+    <>
+      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-yellow-500">
+        <Trophy className="h-3 w-3" aria-hidden="true" />
+        {award.label}
+        {award.href && <ArrowUpRight className="h-3 w-3" aria-hidden="true" />}
+      </span>
+      <span className="text-[11px] text-muted-foreground">{award.event}</span>
+    </>
+  );
+
+  const className =
+    "flex w-fit flex-col gap-1 rounded-lg border border-yellow-500/30 bg-yellow-500/[0.06] px-3 py-2";
+
+  return award.href ? (
+    <Link
+      href={award.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(className, "transition-colors hover:border-yellow-500/60")}
+    >
+      {body}
+    </Link>
+  ) : (
+    <div className={className}>{body}</div>
+  );
+}
 
 const statusStyles: Record<ProjectStatus, string> = {
   LIVE: "border-green-500/40 bg-green-500/10 text-green-400",

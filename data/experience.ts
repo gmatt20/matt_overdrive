@@ -32,13 +32,7 @@ export const experience: ExperienceEntry[] = [
       "Enabled admins to perform content moderation actions (e.g. create, read, update, delete, and give warnings) on inappropriate users and posts flagged by user reports.",
       "Engineered a vendor portal allowing 9 Santa Barbara vendors to publish promotional deals and market directly to UC Santa Barbara students on the iOS app while enforcing row-level security policies on Supabase to ensure vendors can only view their own data.",
     ],
-    links: [
-      { label: "Live site", href: "https://uniconnect.social" },
-      {
-        label: "App Store",
-        href: "https://apps.apple.com/us/app/uniconnect-find-your-people/id6760719946",
-      },
-    ],
+    links: [{ label: "Live site", href: "https://uniconnect.social" }],
   },
   {
     role: "Team Lead",

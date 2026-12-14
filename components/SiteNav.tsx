@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { nav } from "@/lib/site";
 
 export function SiteNav() {
-  const [active, setActive] = useState<string>("about");
+  const [active, setActive] = useState<string>("projects");
 
   useEffect(() => {
     const els = nav

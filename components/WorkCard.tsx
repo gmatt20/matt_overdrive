@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Project } from "@/types/Project";
-import { Stack } from "./ProjectBits";
+import { AwardBadge, ProjectPlate, Stack, StatusPill } from "./ProjectBits";
 
 function SourceLinks({ project }: { project: Project }) {
   const links = [
@@ -30,6 +31,26 @@ function SourceLinks({ project }: { project: Project }) {
   );
 }
 
+function RoleLine({ project }: { project: Project }) {
+  if (!project.role && !project.period) return null;
+
+  return (
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-brand/90">
+      {project.role && <span>{project.role}</span>}
+      {project.period && (
+        <span className="text-brand/70">
+          {project.role && (
+            <span aria-hidden="true" className="mr-2 text-brand/40">
+              ·
+            </span>
+          )}
+          {project.period}
+        </span>
+      )}
+    </p>
+  );
+}
+
 export function FeaturedWork({
   project,
   priority,
@@ -38,7 +59,9 @@ export function FeaturedWork({
   priority?: boolean;
 }) {
   return (
-    <article className="overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-brand/40">
+    <article
+      id={project.slug}
+      className="scroll-mt-24 overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-brand/40">
       {project.image && (
         <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-muted/30 md:aspect-[2.3/1]">
           <Image
@@ -49,26 +72,20 @@ export function FeaturedWork({
             sizes="(min-width: 1180px) 820px, 100vw"
             className="object-cover object-top"
           />
+          {project.status && (
+            <StatusPill
+              status={project.status}
+              className="absolute left-4 top-4"
+            />
+          )}
         </div>
       )}
 
       <div className="grid gap-8 p-7 md:grid-cols-[1.55fr_1fr] md:gap-10 md:p-9">
         <div className="space-y-4">
-          {(project.role || project.period) && (
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-brand/90">
-              {project.role && <span>{project.role}</span>}
-              {project.period && (
-                <span className="text-brand/70">
-                  {project.role && (
-                    <span aria-hidden="true" className="mr-2 text-brand/40">
-                      ·
-                    </span>
-                  )}
-                  {project.period}
-                </span>
-              )}
-            </p>
-          )}
+          {project.award && <AwardBadge award={project.award} />}
+
+          <RoleLine project={project} />
 
           <h3 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
             {project.title}
@@ -99,59 +116,57 @@ export function FeaturedWork({
 }
 
 export function WorkTile({ project }: { project: Project }) {
-  const body = (
-    <>
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-muted/30">
+  return (
+    <article
+      id={project.slug}
+      className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-brand/40">
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-muted/20">
         {project.image ? (
           <Image
             src={project.image}
             alt={`${project.title} screenshot`}
             fill
-            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            sizes="(min-width: 1024px) 34vw, (min-width: 640px) 46vw, 100vw"
+            className={
+              project.fit === "contain"
+                ? "object-contain p-4"
+                : cn(
+                    "object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]",
+                    project.position === "center" ? "object-center" : "object-top",
+                  )
+            }
           />
         ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-brand/10 to-transparent" />
+          <ProjectPlate title={project.title} />
+        )}
+
+        {project.status && (
+          <StatusPill
+            status={project.status}
+            className="absolute left-4 top-4"
+          />
         )}
       </div>
 
-      <div className="flex flex-1 items-start justify-between gap-3 p-5">
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        {project.award && <AwardBadge award={project.award} />}
+
         <div className="space-y-1.5">
-          <h3 className="text-sm font-semibold text-foreground">
+          <h3 className="text-lg font-semibold tracking-tight text-foreground">
             {project.title}
           </h3>
-          {project.role && (
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-brand/80">
-              {project.role}
-            </p>
-          )}
-          <p className="pt-1 text-xs leading-relaxed text-muted-foreground">
-            {project.description}
-          </p>
+          <RoleLine project={project} />
         </div>
-        <ArrowUpRight
-          aria-hidden="true"
-          className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground/50 transition-colors group-hover:text-brand"
-        />
+
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {project.description}
+        </p>
+
+        <div className="mt-auto space-y-3 pt-2">
+          <Stack items={project.stack} />
+          <SourceLinks project={project} />
+        </div>
       </div>
-    </>
-  );
-
-  const className =
-    "group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-brand/40";
-
-  if (!project.href) {
-    return <div className={className}>{body}</div>;
-  }
-
-  return (
-    <Link
-      href={project.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-    >
-      {body}
-    </Link>
+    </article>
   );
 }

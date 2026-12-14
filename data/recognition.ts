@@ -9,6 +9,14 @@ export interface Recognition {
 /** Awards stay, the rushed projects behind them don't. */
 export const recognition: Recognition[] = [
   {
+    award: "1st Place, Orange County",
+    event: "Claude Community × Tavily Build Day 2026",
+    project: "TideWatch",
+    summary:
+      "My idea, as a weather nerd: an interactive 3D model of Newport Beach that shows residents what this month's king tides mean for their own street, with a Claude + Tavily agent that writes a sourced action plan. I built the Three.js frontend, connected it to the backend, and presented the demo. 1st of 20 teams.",
+    href: "https://tidewatch-five.vercel.app",
+  },
+  {
     award: "Best Hack for Climate Action",
     event: "SF Hacks 2026",
     project: "EcoMind",

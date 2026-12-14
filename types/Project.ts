@@ -11,9 +11,13 @@ export interface ProjectLink {
   href: string;
 }
 
-export type ProjectCategory = "client" | "building";
-
 export type ProjectStatus = "LIVE" | "TESTFLIGHT" | "PRIVATE BETA" | "IN DEV";
+
+export interface ProjectAward {
+  label: string;
+  event: string;
+  href?: string;
+}
 
 export interface Project {
   slug: string;
@@ -22,14 +26,17 @@ export interface Project {
   description: string;
   role?: string;
   period?: string;
-  category: ProjectCategory;
 
   status?: ProjectStatus;
+  award?: ProjectAward;
 
   stack?: TechItem[];
   image?: StaticImageData | string;
+  /** Live site; shown as the first link. */
   href?: string;
   links?: ProjectLink[];
   /** "contain" letterboxes screenshots that are not edge-to-edge. */
   fit?: "cover" | "contain";
+  /** Crop anchor for "cover" images; defaults to the top. */
+  position?: "top" | "center";
 }

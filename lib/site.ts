@@ -7,26 +7,38 @@ export const site = {
   name: "Matthew Garcia",
   role: "Software Engineer",
   location: "Anaheim, CA",
+  availability: "Open to Summer 2027 SWE internships",
   availabilityDetail: "MSWE @ UC Irvine · Dec 2027",
+
+  /** Rail proof points: each one is checkable on the page it links to. */
+  proof: [
+    {
+      lead: "1st of 20 teams",
+      detail: "Claude × Tavily Build Day",
+      href: "#tidewatch",
+    },
+    {
+      lead: "Shipped a production web platform",
+      detail: "UniConnect, as lead dev intern",
+      href: "#exp-uniconnect",
+    },
+    {
+      lead: "Taught 200+ students",
+      detail: "Claude Code & web dev, Podium",
+      href: "#exp-podium-education",
+    },
+  ],
   // Set these to enable the Résumé / Email buttons in the hero.
   email: null as string | null,
   resumeUrl: null as string | null,
 
   github: "https://www.github.com/gmatt20/",
   linkedin: "https://www.linkedin.com/in/mattg2765/",
-
-  /** Shown in the experience section. Add the PR link once it exists. */
-  openSource: {
-    project: "OpenCode",
-    summary: "Submitted a pull request to the OpenCode AI coding agent.",
-    href: null as string | null,
-  },
 } as const;
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Work", href: "#work" },
-  { label: "Building", href: "#building" },
+  { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Recognition", href: "#recognition" },
+  { label: "Wins", href: "#wins" },
+  { label: "About", href: "#about" },
 ] as const;

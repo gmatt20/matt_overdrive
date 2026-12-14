@@ -8,7 +8,7 @@ function Highlight({ children }: { children: React.ReactNode }) {
 
 export function About() {
   return (
-    <Section id="about" index="01" title="About">
+    <Section id="about" index="04" title="About">
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-10">
         <div className="max-w-prose space-y-4">
           <p className="text-[15px] leading-relaxed text-muted-foreground">

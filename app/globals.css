@@ -135,6 +135,23 @@
   }
 }
 
+/* Briefly outlines the item a rail proof point jumps to. */
+@keyframes proof-flash {
+  0%,
+  45% {
+    outline-color: var(--brand);
+  }
+  100% {
+    outline-color: transparent;
+  }
+}
+
+.proof-flash {
+  outline: 2px solid transparent;
+  outline-offset: 8px;
+  animation: proof-flash 2.2s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

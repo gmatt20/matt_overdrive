@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 import { IdentityBanner } from "./IdentityBanner";
+import { ProofList } from "./ProofList";
 import { SiteNav } from "./SiteNav";
 
 export default function Hero() {
@@ -43,6 +44,18 @@ export default function Hero() {
         </h1>
 
         <IdentityBanner />
+
+        <div className="space-y-3">
+          <p className="inline-flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/[0.07] px-3 py-1 text-xs font-medium text-green-400">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-green-500"
+            />
+            {site.availability}
+          </p>
+
+          <ProofList />
+        </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <Link
