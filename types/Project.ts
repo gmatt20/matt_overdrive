@@ -32,6 +32,8 @@ export interface Project {
 
   stack?: TechItem[];
   image?: StaticImageData | string;
+  /** Has a writeup at content/projects/<slug>.mdx, served at /projects/<slug>. */
+  caseStudy?: boolean;
   /** Live site; shown as the first link. */
   href?: string;
   links?: ProjectLink[];

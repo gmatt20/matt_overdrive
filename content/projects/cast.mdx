@@ -1,0 +1,59 @@
+Cast turns any repo, local or on GitHub, into a reusable template, then spins up a new project from it in one command. It's free, open source, and published on PyPI.
+
+## The problem
+
+Every new project used to start the same way: a browser full of tabs. The Next.js quick start, the shadcn install page, and the same five commands I'd already run a dozen times, re-Googled from scratch.
+
+Then it hit me: **my perfect starting point already exists. It's sitting in my last repo.**
+
+## My role
+
+Solo. I designed, built, tested, and published Cast, including its release pipeline.
+
+## How it works
+
+<Flow
+  steps={[
+    { label: "Save", detail: "Point Cast at a local folder or a GitHub URL. It becomes a template." },
+    { label: "Scaffold", detail: "cast init copies the template byte-for-byte into a new project." },
+    { label: "Set up", detail: "It runs git init and installs dependencies with the template's own package manager." },
+    { label: "Extend", detail: "Add-ons like Tailwind or Prisma, filtered to fit the template's stack." },
+  ]}
+/>
+
+```sh
+pipx install cast-by-matt
+
+cast add nextjs ~/code/my-starter    # save a local repo as a template
+cast init myapp nextjs --addons tailwind --open
+```
+
+### No manifest required
+
+Cast reads what a repo already says about itself. The description comes from `package.json`, `pyproject.toml`, or `Cargo.toml`. The install command comes from the lockfiles, in the project root and in subfolders, so a full-stack template with a `frontend/` and a `backend/` just works. An optional `cast.json` covers only what a repo can't say about itself, like recommended add-ons or a docs link.
+
+### Built for AI agents too
+
+Every command runs headless and can output JSON, so coding agents like Claude Code can drive Cast directly: list templates, inspect one, and scaffold a project. The CLI is the integration.
+
+## The hard part
+
+<Gap>
+  What was the trickiest engineering problem? Some places to look: detecting the right package manager across subfolders, deciding to copy templates byte-for-byte instead of rendering variables, designing it to work with no manifest, or setting up the GitHub Actions release pipeline and pytest suite.
+
+  What did you try first, and what made you change course?
+</Gap>
+
+## Results
+
+- Cut my own project setup **from 30 minutes to 10 seconds**
+- Published to [PyPI](https://pypi.org/project/cast-by-matt/), with automated GitHub Actions releases and a pytest suite
+- Open source on [GitHub](https://github.com/gmatt20/cast)
+
+<Gap>
+  Anything else that's true and checkable? For example: how often you use it, whether anyone else has, or that your own Claude Code setup scaffolds new projects through Cast.
+</Gap>
+
+## What's next
+
+<Gap>What's on the roadmap for Cast?</Gap>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Project } from "@/types/Project";
 import { AwardBadge, ProjectPlate, Stack, StatusPill } from "./ProjectBits";
@@ -11,10 +11,19 @@ function SourceLinks({ project }: { project: Project }) {
     ...(project.links ?? []),
   ];
 
-  if (links.length === 0) return null;
+  if (links.length === 0 && !project.caseStudy) return null;
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      {project.caseStudy && (
+        <Link
+          href={`/projects/${project.slug}`}
+          className="inline-flex items-center gap-1 rounded-full border border-brand/40 bg-brand/10 px-2.5 py-0.5 font-mono text-[11px] tracking-wide text-brand transition-colors hover:border-brand hover:text-foreground"
+        >
+          Case study
+          <ArrowRight className="h-3 w-3" aria-hidden="true" />
+        </Link>
+      )}
       {links.map((link) => (
         <Link
           key={link.href}

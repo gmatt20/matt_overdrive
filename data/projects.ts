@@ -1,7 +1,9 @@
 import acm from "@/public/acm.webp";
 import cast from "@/public/cast.webp";
 import khaos from "@/public/khaos.jpg";
+import sophron from "@/public/sophron-2.png";
 import tidewatch from "@/public/tidewatch.jpg";
+import tonavo from "@/public/tonavo-2.png";
 import uniconnect from "@/public/uniconnect.webp";
 
 import {
@@ -30,10 +32,11 @@ import { Project } from "@/types/Project";
 export const projects: Project[] = [
   {
     slug: "tidewatch",
+    caseStudy: true,
     title: "TideWatch",
     description:
       "My idea, as a weather nerd: an interactive 3D model of Newport Beach that shows residents what this month's king tides mean for their own street, built from USGS elevation data and NOAA tide predictions. A Claude + Tavily agent writes a sourced action plan with sandbag sites, closures, and deadlines. I built the Three.js frontend, connected it to the backend, and presented the demo.",
-    role: "Frontend Engineer · Team of 2",
+    role: "Product & Frontend Lead · Team of 2",
     period: "Dec 2026",
     status: "LIVE",
     award: {
@@ -53,6 +56,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tonavo",
+    caseStudy: true,
     title: "Tonavo",
     description:
       "A voice-first AI calendar assistant built solo end-to-end: a real-time Deepgram voice pipeline, LLM command parsing, two-way Google Calendar sync, and Stripe billing. It started as a web app, became a Chrome extension, and is now a native Swift app for macOS.",
@@ -67,6 +71,7 @@ export const projects: Project[] = [
       { name: "Drizzle", icon: SiDrizzle },
       { name: "Swift", icon: SiSwift },
     ],
+    image: tonavo,
   },
   {
     slug: "uniconnect",
@@ -86,6 +91,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cast",
+    caseStudy: true,
     title: "Cast",
     description:
       "An open-source CLI that turns any repo, local or on GitHub, into a reusable template. One command spins up a working codebase and wires in add-ons like Tailwind and linting, cutting my project setup from 30 minutes to 10 seconds. Published to PyPI with automated GitHub Actions releases and a pytest suite.",
@@ -146,7 +152,13 @@ export const projects: Project[] = [
     description:
       "A local, voice-first AI agent that searches your own Obsidian notes and asks Socratic questions to help you reach the answer yourself. Started at Y Combinator's Own Your Intelligence hackathon.",
     status: "IN DEV",
-    stack: [{ name: "Obsidian", icon: SiObsidian }],
+    stack: [
+      { name: "Obsidian", icon: SiObsidian },
+      { name: "Local LLM (MLX)" },
+    ],
+    image: sophron,
     links: [{ label: "GitHub", href: "https://github.com/gmatt20/sophron" }],
   },
 ];
+
+export const caseStudies = projects.filter((project) => project.caseStudy);

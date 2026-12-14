@@ -1,0 +1,55 @@
+TideWatch shows a Newport Beach resident what the Christmas-week king tide will do to **their own street**, in 3D, along with a sourced plan for what to do about it. Brandon Shin and I built it in one day, and it took 1st of 20 teams in Orange County.
+
+## The problem
+
+I'm a weather nerd, and this year Newport Beach gave me a lot to watch. Tropical Storm Rachel's swell broke through the sand berms and flooded the Balboa Peninsula, and the city declared another emergency ahead of the Christmas king tides. Parts of Balboa Island sit below the high-tide line, held dry only by seawalls.
+
+The data to understand that risk is public. NOAA predicts the tides, USGS measures the ground, and the National Weather Service issues alerts. But it's scattered across agencies and written for experts. A resident just wants to know: **will the water reach my street, and what should I do before it does?**
+
+## My role
+
+TideWatch was my idea. Brandon built the backend data pipeline and the research agent. I owned everything a resident sees and touches:
+
+- **The frontend:** the 3D model of Newport Beach, the tide timeline you can scrub across the week, and the address search
+- **The integration:** connecting the frontend to the backend's briefing API
+- **The finish:** the final polish, and presenting the live demo to the judges
+
+## How it works
+
+You enter an address, and the backend builds a briefing in five steps:
+
+<Flow
+  steps={[
+    { label: "Locate", detail: "Geocode the address and look up its ground elevation from USGS." },
+    { label: "Predict", detail: "Pull NOAA tide predictions and adjust for how high the harbor has been running." },
+    { label: "Compare", detail: "Check the highest expected peak against the street: high, watch, or low risk." },
+    { label: "Research", detail: "Claude uses Tavily to find current sandbag sites, closures, and city guidance." },
+    { label: "Brief", detail: "Claude writes an action plan with deadlines and a source for every item." },
+  ]}
+/>
+
+### The 3D view
+
+The scene renders Newport Beach in 3D from USGS elevation data and OpenStreetMap buildings, using react-three-fiber. NOAA's tide predictions drive the water, so you can watch it rise and fall across December 22–26 or jump straight to the peak. Ground that sits below the water line turns red, which makes the risk obvious at a glance.
+
+### Keeping the AI honest
+
+**Every number comes from NOAA, USGS, or the NWS, never from the model.** Claude only researches and writes. Its output is validated against a shared schema, and we drop any finding whose address doesn't appear on the page it cites. We added that check after catching Claude presenting last October's sandbag sites as current.
+
+## The hard part
+
+<Gap>
+  What was the hardest frontend problem? Some places to look: getting a whole city to render smoothly in the browser, keeping the water in sync with the tide data, or wiring the 3D scene to the briefing API before the deadline.
+
+  Write it as: what you tried first, what went wrong, and what you changed. Two or three short paragraphs.
+</Gap>
+
+## Results
+
+- **1st place, Orange County** at the Claude Community × Tavily Build Day: 1st of 20 teams at EvoNexus Irvine, while 10 cities built in parallel with 4,000+ registrants
+- Live, deployed demo with cached briefings, so it never depends on a live API call during a demo
+- Open source on [GitHub](https://github.com/gmatt20/tidewatch)
+
+## What's next
+
+Taking TideWatch beyond Newport Beach to more of California's flood-prone coastline.
