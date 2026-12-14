@@ -1,0 +1,51 @@
+import team from "@/public/sophron-team.jpg";
+
+Sophron is a local-first desktop app for thinking out loud. You speak or write what's on your mind, it finds a related thought in your own notes, and it replies with a reflection and one Socratic question. Everything runs on your machine: your notes are read, never uploaded.
+
+## The problem
+
+AI assistants are quick to tell you what to think. For reflection, that's backwards: the useful insight is usually already in your own past writing, and you just can't see the pattern. Journals also hold your most personal thoughts, so they shouldn't leave your laptop.
+
+## How it works
+
+<Flow
+  steps={[
+    { label: "Listen", detail: "Qwen3-ASR transcribes your voice on-device, biased toward the names and places in your notes." },
+    { label: "Recall", detail: "Your notes are split into passages, embedded locally, and searched for the moment that matches." },
+    { label: "Reflect", detail: "A local model connects past to present and asks one open question, streamed as it writes." },
+    { label: "Speak", detail: "Kokoro-82M reads the reply aloud, starting on the first sentence instead of waiting for the last." },
+  ]}
+/>
+
+Point it at any folder of Markdown, such as an Obsidian vault or a synced directory. Each session is written back as a Markdown file you own, so the folder, not the app, is the source of truth. The chat model is whatever you have installed in Ollama, auto-detected and switchable at runtime. I run a 35B Qwen.
+
+## My role
+
+Sophron started at the Own Your Intelligence hackathon in San Francisco, hosted by Y Combinator and partners. I built the **intelligence layer**: the vault reader, Orama-backed keyword, vector, and hybrid retrieval, the Ollama reasoning loop and Socratic prompt, the reflection orchestrator, and the runtime model picker. Asher Chok built the Electron shell, the journal UI, and the first spoken replies, and Peyton Li added sponsor integrations.
+
+<Shot
+  src={team}
+  alt="Matthew, Asher, and Peyton at the Y Combinator sign"
+  caption="Asher, Peyton, and me at Y Combinator, the weekend Sophron started."
+  href="https://www.linkedin.com/feed/update/urn:li:activity:7510563634352250881/"
+/>
+
+Since then I've rebuilt it on my own, into something I'd ship: Electron 45, on-device speech in both directions, streaming replies, a hands-free voice mode, first-run setup that downloads the models it needs, and an onboarding flow. It has **171 unit tests**.
+
+## Decisions
+
+**Embed passages, not whole notes.** My first retrieval embedded each note as one vector, and it was unusable. A 400-word note averages out to something close to the mean of every note, so every score landed in a narrow band and no threshold could separate a real match from noise. Splitting notes into passages gives each one a distinct vector, and the excerpt quoted back is the passage that actually matched.
+
+**Cache embeddings by content hash.** A passage's text is the only thing its vector depends on, so the cache is keyed on a hash of that text. Editing one note re-embeds only the passages that changed, and a restart re-embeds nothing. Vectors are stored as base64, about 4 KB each instead of 15 KB as JSON.
+
+**Don't quote yesterday back as a pattern.** Sophron's own session files reuse your current vocabulary, so they out-scored the older notes they were written about. Left alone, it quoted a conversation from five minutes ago as if it were a pattern from your past. Sessions are now deprioritized, and extra memories only count if they come from a *different* note.
+
+**Teach speech recognition your vocabulary.** General models mangle exactly the words that matter most for matching a thought: names, places, and projects. Sophron pulls proper nouns from your notes and biases recognition toward them.
+
+**Speak while still thinking.** Speech used to start two or three seconds after the text finished. Replies are now split into complete sentences as tokens stream in, so each sentence is synthesized while the next is being written.
+
+**Let you interrupt, but not by accident.** Hands-free mode uses voice-activity detection to find where your sentences start and end. Interrupting the assistant takes a louder, longer signal, because the microphone can also hear Sophron through the speakers.
+
+## What's next
+
+Getting Sophron ready to release.

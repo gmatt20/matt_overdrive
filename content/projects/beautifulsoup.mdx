@@ -1,0 +1,28 @@
+Beautiful Soup is one of the most widely used Python libraries for parsing HTML. For a UC Irvine MSWE course, I extended it with new APIs over a series of milestones, working directly in the library's source, not on top of it.
+
+## The challenge
+
+Adding features to a mature open-source library means working within its architecture. Before I could write anything, I had to trace how parsing actually flows: where the `BeautifulSoup` constructor hands off to the tree builder, how `Tag` and `PageElement` link nodes together, and where filters plug in.
+
+## What I built
+
+1. **SoupReplacer, a new API.** A `replacer` parameter on the `BeautifulSoup` constructor that swaps elements as the document is parsed, instead of in a second pass afterward.
+2. **Function-based transformers.** New `name_xformer`, `attrs_xformer`, and `xformer` parameters that accept any function, so you can rewrite tag names, attributes, or both with your own conditions. Six new test cases cover them.
+3. **An iterable parse tree.** `BeautifulSoup` now defines `__iter__` as a generator that follows each node's `next_element` link, so `for node in soup:` walks the whole document in order without building a list first.
+
+```python
+for node in soup:  # every node, in document order, generated lazily
+    ...
+```
+
+## The hard part
+
+Introducing the first new API was the hardest step. Milestone 2 meant studying the project's architecture closely to find the right place to hook in. After that groundwork, extending it with transformers was much smoother than I expected.
+
+I also noted a tradeoff for a future version: the transformers construct a new `Tag` for every call, even when the function doesn't need one. Reusing the existing `Tag` object would avoid that work.
+
+## Results
+
+- Three new APIs inside a real, widely used open-source codebase
+- Every change backed by pytest tests, run against the library's existing suite
+- Source and milestone writeups on [GitHub](https://github.com/gmatt20/beautifulsoup)

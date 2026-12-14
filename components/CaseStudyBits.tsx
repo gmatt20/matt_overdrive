@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import Image, { type StaticImageData } from "next/image";
-import { ArrowDown, PenLine } from "lucide-react";
+import { ArrowDown, ArrowUpRight, PenLine } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface FlowStep {
@@ -50,29 +50,65 @@ export function Flow({ steps }: { steps: FlowStep[] }) {
   );
 }
 
-/** A captioned screenshot inside a case study. */
+/**
+ * A captioned screenshot inside a case study. With `href`, the photo and a
+ * caption link point to where it was originally posted.
+ */
 export function Shot({
   src,
   alt,
   caption,
+  href,
+  source = "View post on LinkedIn",
 }: {
   src: StaticImageData;
   alt: string;
   caption?: string;
+  href?: string;
+  source?: string;
 }) {
+  const image = (
+    <Image
+      src={src}
+      alt={alt}
+      sizes="(min-width: 768px) 720px, 100vw"
+      className="mx-auto h-auto max-h-[560px] w-auto max-w-full rounded-md"
+    />
+  );
+
   return (
     <figure className="mt-6">
-      <div className="overflow-hidden rounded-xl border border-border bg-muted/20 p-3">
-        <Image
-          src={src}
-          alt={alt}
-          sizes="(min-width: 768px) 720px, 100vw"
-          className="h-auto w-full"
-        />
-      </div>
-      {caption && (
+      {href ? (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block overflow-hidden rounded-xl border border-border bg-muted/20 p-3 transition-colors hover:border-brand/50"
+        >
+          {image}
+        </a>
+      ) : (
+        <div className="overflow-hidden rounded-xl border border-border bg-muted/20 p-3">
+          {image}
+        </div>
+      )}
+      {(caption || href) && (
         <figcaption className="mt-2.5 text-[12.5px] leading-relaxed text-muted-foreground/80">
           {caption}
+          {href && (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                "inline-flex items-center gap-0.5 text-brand underline-offset-4 hover:underline",
+                caption && "ml-1.5",
+              )}
+            >
+              {source}
+              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+            </a>
+          )}
         </figcaption>
       )}
     </figure>

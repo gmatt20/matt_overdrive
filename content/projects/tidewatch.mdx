@@ -1,3 +1,6 @@
+import demo from "@/public/tidewatch-demo.jpg";
+import team from "@/public/tidewatch-team.jpg";
+
 TideWatch shows a Newport Beach resident what the Christmas-week king tide will do to **their own street**, in 3D, along with a sourced plan for what to do about it. Brandon Shin and I built it in one day, and it took 1st of 20 teams in Orange County.
 
 ## The problem
@@ -13,6 +16,13 @@ TideWatch was my idea. Brandon built the backend data pipeline and the research 
 - **The frontend:** the 3D model of Newport Beach, the tide timeline you can scrub across the week, and the address search
 - **The integration:** connecting the frontend to the backend's briefing API
 - **The finish:** the final polish, and presenting the live demo to the judges
+
+<Shot
+  src={demo}
+  alt="Matthew presenting TideWatch's 3D flood view of a Newport Beach address"
+  caption="Presenting the live demo: a Newport Beach address, with flooded ground shown in red."
+  href="https://www.linkedin.com/feed/update/urn:li:activity:7537767111004434432/"
+/>
 
 ## How it works
 
@@ -30,7 +40,7 @@ You enter an address, and the backend builds a briefing in five steps:
 
 ### The 3D view
 
-The scene renders Newport Beach in 3D from USGS elevation data and OpenStreetMap buildings, using react-three-fiber. NOAA's tide predictions drive the water, so you can watch it rise and fall across December 22–26 or jump straight to the peak. Ground that sits below the water line turns red, which makes the risk obvious at a glance.
+I built the scene in react-three-fiber with custom water shaders. The terrain is a 180 × 120 grid of USGS 3DEP ground heights over Newport Bay, and the buildings are OpenStreetMap footprints, both prepared by data scripts I wrote. For the three demo addresses, a close-up block scene uses a finer 5 m USGS grid. NOAA's tide predictions drive the water, so you can watch it rise and fall across any date range or jump straight to the peak. Ground below the water line turns red, which makes the risk obvious at a glance.
 
 ### Keeping the AI honest
 
@@ -38,17 +48,22 @@ The scene renders Newport Beach in 3D from USGS elevation data and OpenStreetMap
 
 ## The hard part
 
-<Gap>
-  What was the hardest frontend problem? Some places to look: getting a whole city to render smoothly in the browser, keeping the water in sync with the tide data, or wiring the 3D scene to the briefing API before the deadline.
+**Labels that kept disappearing.** The 3D scene labels landmarks and water levels. I started with drei's `Html` component, which mounts a separate React root for every label, and in development React's Strict Mode tore those roots down mid-render. I replaced them with a single DOM overlay beside the canvas: labels render once, get repositioned every frame, and stack in the side gutters with leader lines so they never overlap.
 
-  Write it as: what you tried first, what went wrong, and what you changed. Two or three short paragraphs.
-</Gap>
+**Making the demo honest.** Early on, the frontend fell back to sample data whenever the API failed, which meant a broken backend could still look like a working demo. I made the backend the source of truth: the hero now plays this week's real predictions through a read-only `/api/tides` route, errors surface instead of silently showing mock data, and mock mode is an explicit `?mock=1` switch for UI work only.
 
 ## Results
 
 - **1st place, Orange County** at the Claude Community × Tavily Build Day: 1st of 20 teams at EvoNexus Irvine, while 10 cities built in parallel with 4,000+ registrants
 - Live, deployed demo with cached briefings, so it never depends on a live API call during a demo
 - Open source on [GitHub](https://github.com/gmatt20/tidewatch)
+
+<Shot
+  src={team}
+  alt="Matthew and Brandon on stage with the First Place TideWatch slide"
+  caption="Brandon and me on stage after TideWatch took first place in Orange County."
+  href="https://www.linkedin.com/feed/update/urn:li:activity:7537767111004434432/"
+/>
 
 ## What's next
 

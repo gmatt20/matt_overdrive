@@ -1,0 +1,41 @@
+import team from "@/public/glammie-team.jpg";
+
+Glammie is a makeup studio for the iPhone Duo. It renders a 3D portrait on-device and composites makeup directly into the face's texture, so pigment stays locked to the skin as the face turns. Asher Chok, Peyton Li, and I built it at Bitrig Hacks: iPhone Duo Edition in San Francisco, hosted by Bitrig and Y Combinator.
+
+## The problem
+
+Trying on makeup online is guesswork. You pick a shade, order it, and it arrives looking nothing like you expected. We wanted a way to see makeup on a real face before buying, without ever turning on a camera.
+
+## How it works
+
+- **Makeup in the texture:** shades are painted into the 3D model's texture rather than layered on top, so they move with the face
+- **Preview All:** pick a category like lips, and the view splits into four faces, each wearing a different shade, to compare side by side. Each cell runs its own renderer.
+- **Designed around the hinge:** closed, it's a pocket mirror. Open, the palette unfolds below the crease. In tabletop mode, the face stands on the raised half while the palette lies flat.
+- **Subscriptions** sit behind a single `PremiumStore` protocol with mock and RevenueCat implementations, so monetization plugs in without touching the makeup logic
+
+The camera and gyroscope weren't available at the event, so we built around a mock camera shell instead.
+
+<Shot
+  src={team}
+  alt="The Glammie team at Bitrig Hacks"
+  caption="Our team at Bitrig Hacks: iPhone Duo Edition in San Francisco."
+  href="https://www.linkedin.com/feed/update/urn:li:activity:7509843182076055552/"
+  source="Asher's post on LinkedIn"
+/>
+
+## My role
+
+I built the iPhone app, 17 of the project's 27 commits:
+
+- **The SwiftUI app** and the replaceable mock camera shell it runs on
+- **The makeup palette core:** lips and blush, press-to-apply and hold-to-edit, and the reflection across the hinge
+- **A single `MakeupLook` surface** that routes the palette to the camera view, plus the eyebrow mask API
+- **Premium shades and the paywall** behind the `PremiumStore` protocol, then the RevenueCat integration
+- **Integrating Preview All** and the new app icon
+
+Peyton built the `MakeupFace` package that renders the 3D portrait, and Asher built the four-way Preview All view and the slider UI.
+
+## Results
+
+- Built in one day at a hackathon hosted by Bitrig and Y Combinator, the day before we built Sophron
+- Project on [Devpost](https://devpost.com/software/glammie) and source on [GitHub](https://github.com/gmatt20/makeup-palette)

@@ -36,24 +36,14 @@ Cast reads what a repo already says about itself. The description comes from `pa
 
 Every command runs headless and can output JSON, so coding agents like Claude Code can drive Cast directly: list templates, inspect one, and scaffold a project. The CLI is the integration.
 
-## The hard part
+## Decisions
 
-<Gap>
-  What was the trickiest engineering problem? Some places to look: detecting the right package manager across subfolders, deciding to copy templates byte-for-byte instead of rendering variables, designing it to work with no manifest, or setting up the GitHub Actions release pipeline and pytest suite.
+**Deleting a feature.** Cast originally rendered templates through Jinja, with variables you filled in at scaffold time. I removed it, 255 lines across the CLI, manifest, scaffolding, starters, and tests, and made scaffolding a byte-for-byte copy instead: what you saved is exactly what you get.
 
-  What did you try first, and what made you change course?
-</Gap>
+**Tested like a real tool.** 65 pytest tests cover the CLI, template inventory, manifests, scaffolding, and the bundled starters, and releases to PyPI are automated with GitHub Actions.
 
 ## Results
 
 - Cut my own project setup **from 30 minutes to 10 seconds**
-- Published to [PyPI](https://pypi.org/project/cast-by-matt/), with automated GitHub Actions releases and a pytest suite
+- Published to [PyPI](https://pypi.org/project/cast-by-matt/), with automated GitHub Actions releases and 65 tests
 - Open source on [GitHub](https://github.com/gmatt20/cast)
-
-<Gap>
-  Anything else that's true and checkable? For example: how often you use it, whether anyone else has, or that your own Claude Code setup scaffolds new projects through Cast.
-</Gap>
-
-## What's next
-
-<Gap>What's on the roadmap for Cast?</Gap>
