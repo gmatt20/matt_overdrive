@@ -6,7 +6,7 @@ import { Section } from "./Section";
 
 export function Experience() {
   return (
-    <Section id="experience" index="02" title="Experience">
+    <Section id="experience" index="03" title="Experience">
       <div className="space-y-8">
         {experience.map((job, index) => (
           <div

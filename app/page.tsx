@@ -2,7 +2,6 @@ import { About } from "@/components/About";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import { Experience } from "@/components/Experience";
-import { Recognition } from "@/components/Recognition";
 import { SelectedWork } from "@/components/SelectedWork";
 
 export default function MattOverdrive() {
@@ -14,10 +13,9 @@ export default function MattOverdrive() {
 
           <main className="pb-16 pt-16 lg:py-16">
             <div className="space-y-24 lg:space-y-28">
+              <About />
               <SelectedWork />
               <Experience />
-              <Recognition />
-              <About />
             </div>
           </main>
         </div>
