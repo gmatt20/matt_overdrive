@@ -29,16 +29,18 @@ export const site = {
     },
   ],
   // Set these to enable the Résumé / Email buttons in the hero.
-  email: null as string | null,
-  resumeUrl: null as string | null,
+  email: "gmatt.devs@gmail.com" as string | null,
+  resumeUrl:
+    "https://drive.google.com/file/d/1Y8rICcPtRaokYofOnY3oh7Q42HmhhXg-/view?usp=sharing" as
+      | string
+      | null,
 
   github: "https://www.github.com/gmatt20/",
   linkedin: "https://www.linkedin.com/in/mattg2765/",
 } as const;
 
 export const nav = [
+  { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Wins", href: "#wins" },
-  { label: "About", href: "#about" },
 ] as const;
