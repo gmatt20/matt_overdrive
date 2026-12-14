@@ -2,22 +2,22 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import { AwardBadge, Stack, StatusPill } from "@/components/ProjectBits";
-import { caseStudies } from "@/data/projects";
+import { projects } from "@/data/projects";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return caseStudies.map((project) => ({ slug: project.slug }));
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = caseStudies.find((p) => p.slug === slug);
+  const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
 
   return {
@@ -31,8 +31,10 @@ export default async function CaseStudyPage({
   params,
 }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
-  const project = caseStudies.find((p) => p.slug === slug);
+  const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
+
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   const { default: Content } = await import(
     `@/content/projects/${project.slug}.mdx`
@@ -48,7 +50,7 @@ export default async function CaseStudyPage({
       <div className="mx-auto max-w-3xl px-5 md:px-8">
         <header className="space-y-6 pb-10 pt-10 md:pt-14">
           <Link
-            href="/#projects"
+            href="/projects"
             className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-3 w-3" aria-hidden="true" />
@@ -114,9 +116,27 @@ export default async function CaseStudyPage({
           )}
         </header>
 
-        <article className="pb-20">
+        <article className="pb-16">
           <Content />
         </article>
+
+        <Link
+          href={`/projects/${next.slug}`}
+          className="group mb-16 flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:border-brand/50"
+        >
+          <span className="space-y-1">
+            <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+              Next project
+            </span>
+            <span className="block text-lg font-semibold tracking-tight text-foreground">
+              {next.title}
+            </span>
+          </span>
+          <ArrowRight
+            aria-hidden="true"
+            className="h-4 w-4 text-brand transition-transform group-hover:translate-x-1"
+          />
+        </Link>
 
         <Footer />
       </div>

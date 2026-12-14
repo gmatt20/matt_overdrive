@@ -1,4 +1,8 @@
 import acm from "@/public/acm.webp";
+import beautifulsoup from "@/public/beautifulsoup.png";
+import ecomind from "@/public/ecomind.jpg";
+import glammie from "@/public/glammie.jpg";
+import grademein from "@/public/grademein.jpg";
 import cast from "@/public/cast.webp";
 import khaos from "@/public/khaos.jpg";
 import sophron from "@/public/sophron-2.png";
@@ -9,30 +13,37 @@ import uniconnect from "@/public/uniconnect.webp";
 import {
   SiClaude,
   SiDeepgram,
-  SiDrizzle,
+  SiFlask,
+  SiFastapi,
+  SiElectron,
+  SiOllama,
   SiFigma,
   SiGithubactions,
+  SiGooglegemini,
+  SiMongodb,
   SiNextdotjs,
-  SiObsidian,
   SiPypi,
   SiPytest,
   SiPython,
-  SiStripe,
   SiSupabase,
   SiSwift,
   SiTailwindcss,
   SiThreedotjs,
   SiTypescript,
   SiVercel,
+  SiVultr,
 } from "react-icons/si";
-import { Database } from "lucide-react";
 import { Project } from "@/types/Project";
 
-/** Ranked strongest first; the first entry is featured. */
+/**
+ * Every project has a case study at content/projects/<slug>.mdx.
+ * Ranked strongest first within each year.
+ */
 export const projects: Project[] = [
   {
     slug: "tidewatch",
-    caseStudy: true,
+    year: 2026,
+    featured: true,
     title: "TideWatch",
     description:
       "My idea, as a weather nerd: an interactive 3D model of Newport Beach that shows residents what this month's king tides mean for their own street, built from USGS elevation data and NOAA tide predictions. A Claude + Tavily agent writes a sourced action plan with sandbag sites, closures, and deadlines. I built the Three.js frontend, connected it to the backend, and presented the demo.",
@@ -56,25 +67,27 @@ export const projects: Project[] = [
   },
   {
     slug: "tonavo",
-    caseStudy: true,
+    year: 2026,
+    featured: true,
     title: "Tonavo",
     description:
-      "A voice-first AI calendar assistant built solo end-to-end: a real-time Deepgram voice pipeline, LLM command parsing, two-way Google Calendar sync, and Stripe billing. It started as a web app, became a Chrome extension, and is now a native Swift app for macOS.",
+      "A voice-first calendar assistant for macOS, built solo: a native Swift app on a FastAPI agent server, where a Claude tool-using loop edits Google Calendar through a validator with holds and undo. An eval harness took its pass rate from 64.6% to 99%.",
     role: "Solo Founder & Engineer",
     status: "IN DEV",
     stack: [
-      { name: "Deepgram", icon: SiDeepgram },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Claude", icon: SiClaude },
-      { name: "Stripe", icon: SiStripe },
-      { name: "Neon", icon: Database },
-      { name: "Drizzle", icon: SiDrizzle },
       { name: "Swift", icon: SiSwift },
+      { name: "FastAPI", icon: SiFastapi },
+      { name: "Claude", icon: SiClaude },
+      { name: "Deepgram", icon: SiDeepgram },
+      { name: "Google Calendar API" },
+      { name: "Supabase", icon: SiSupabase },
     ],
     image: tonavo,
   },
   {
     slug: "uniconnect",
+    year: 2026,
+    featured: true,
     title: "UniConnect",
     description:
       "A two-sided platform for a live iOS campus-events app — an admin dashboard and a vendor portal (9 Santa Barbara businesses onboarded) on Supabase, plus the Next.js marketing site.",
@@ -91,7 +104,8 @@ export const projects: Project[] = [
   },
   {
     slug: "cast",
-    caseStudy: true,
+    year: 2026,
+    featured: true,
     title: "Cast",
     description:
       "An open-source CLI that turns any repo, local or on GitHub, into a reusable template. One command spins up a working codebase and wires in add-ons like Tailwind and linting, cutting my project setup from 30 minutes to 10 seconds. Published to PyPI with automated GitHub Actions releases and a pytest suite.",
@@ -112,6 +126,8 @@ export const projects: Project[] = [
   },
   {
     slug: "khaos",
+    year: 2026,
+    featured: true,
     title: "Khaos",
     description:
       "An interactive DJ playground that makes music-making fun for anyone, regardless of musical experience. Built in 12 minutes with Claude and demoed live to 100+ people at UC Irvine, now open source.",
@@ -127,7 +143,117 @@ export const projects: Project[] = [
     links: [{ label: "GitHub", href: "https://github.com/gmatt20/khaos" }],
   },
   {
+    slug: "sophron",
+    year: 2026,
+    featured: true,
+    title: "Sophron",
+    description:
+      "A local-first desktop app for thinking out loud: on-device speech recognition, passage-level retrieval over your own Markdown notes, and a local model that replies with a reflection and one Socratic question. Started at a Y Combinator hackathon, then rebuilt solo.",
+    role: "Intelligence layer, then solo rebuild",
+    status: "IN DEV",
+    stack: [
+      { name: "Electron", icon: SiElectron },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Ollama", icon: SiOllama },
+      { name: "Orama" },
+      { name: "Qwen3-ASR" },
+      { name: "Kokoro TTS" },
+    ],
+    image: sophron,
+    links: [{ label: "GitHub", href: "https://github.com/gmatt20/sophron" }],
+  },
+  {
+    slug: "glammie",
+    year: 2026,
+    title: "Glammie",
+    description:
+      "A makeup studio for the iPhone Duo that renders a 3D portrait on-device, composites makeup into its texture, and lays out around the hinge like a compact mirror. Built with a team of three at Bitrig Hacks, hosted by Bitrig and Y Combinator.",
+    role: "iOS Engineer · Team of 3",
+    period: "Bitrig Hacks: iPhone Duo Edition",
+    stack: [
+      { name: "Swift", icon: SiSwift },
+      { name: "RealityKit" },
+      { name: "RevenueCat" },
+    ],
+    image: glammie,
+    links: [
+      { label: "Devpost", href: "https://devpost.com/software/glammie" },
+      { label: "GitHub", href: "https://github.com/gmatt20/makeup-palette" },
+    ],
+  },
+  {
+    slug: "ecomind",
+    year: 2026,
+    title: "EcoMind",
+    description:
+      "A full-stack energy-optimization suite (Chrome extension, VS Code extension, and dashboard) that audits LLM usage in real time, quantifying the energy, water, and CO₂ cost of AI queries. Took 3rd Overall and Best Hack for Climate Action at SF Hacks 2026.",
+    role: "Team of 3",
+    period: "SF Hacks 2026",
+    award: {
+      label: "3rd Overall · Best Hack for Climate Action",
+      event: "SF Hacks 2026",
+    },
+    stack: [
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Plasmo" },
+      { name: "Gemini", icon: SiGooglegemini },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Actian VectorAI" },
+    ],
+    image: ecomind,
+    links: [
+      { label: "Demo video", href: "https://youtu.be/fmqZSVh-FCk" },
+      {
+        label: "GitHub",
+        href: "https://github.com/AlfredSjoqvist/san-francisco-2026",
+      },
+      {
+        label: "Shipyard",
+        href: "https://shipyardhq.tech/projects/33f4d675-0b43-459f-af28-7df520823a9a",
+      },
+    ],
+  },
+  {
+    slug: "grademein",
+    year: 2026,
+    title: "GradeMeIn",
+    description:
+      "An LMS that catches AI plagiarism with proof instead of probability: it hides context-relevant markers in assignment prompts, then verifies suspected work with a real-time voice interview. Built in 24 hours at SB Hacks XII.",
+    role: "Team of 4",
+    period: "SB Hacks XII",
+    award: { label: "Best Use of Vultr", event: "SB Hacks 2026" },
+    stack: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Flask", icon: SiFlask },
+      { name: "Deepgram", icon: SiDeepgram },
+      { name: "Gemini", icon: SiGooglegemini },
+      { name: "Vultr", icon: SiVultr },
+    ],
+    image: grademein,
+    links: [
+      { label: "Devpost", href: "https://devpost.com/software/grademein/" },
+      { label: "GitHub", href: "https://github.com/gmatt20/lms" },
+    ],
+  },
+  {
+    slug: "beautifulsoup",
+    year: 2026,
+    title: "Beautiful Soup Extensions",
+    description:
+      "New APIs inside Beautiful Soup, the Python HTML-parsing library: a SoupReplacer that transforms tags during parsing, function-based name and attribute transformers, and a generator that makes the parse tree iterable, each backed by pytest tests. Built for a UC Irvine MSWE course.",
+    role: "UC Irvine MSWE coursework",
+    stack: [
+      { name: "Python", icon: SiPython },
+      { name: "pytest", icon: SiPytest },
+    ],
+    image: beautifulsoup,
+    links: [
+      { label: "GitHub", href: "https://github.com/gmatt20/beautifulsoup" },
+    ],
+  },
+  {
     slug: "acm",
+    year: 2025,
     title: "ACM @ UCR",
     description:
       "Three deployed Next.js sites for UCR student organizations (ACM, the AI Student Collective, and Taekwondo) used by 1,000+ students and faculty. Built from Figma designs with a frontend team of 5+.",
@@ -146,19 +272,6 @@ export const projects: Project[] = [
       { label: "TKD", href: "https://tkd.ucrhighlanders.org/" },
     ],
   },
-  {
-    slug: "sophron",
-    title: "Sophron",
-    description:
-      "A local, voice-first AI agent that searches your own Obsidian notes and asks Socratic questions to help you reach the answer yourself. Started at Y Combinator's Own Your Intelligence hackathon.",
-    status: "IN DEV",
-    stack: [
-      { name: "Obsidian", icon: SiObsidian },
-      { name: "Local LLM (MLX)" },
-    ],
-    image: sophron,
-    links: [{ label: "GitHub", href: "https://github.com/gmatt20/sophron" }],
-  },
 ];
 
-export const caseStudies = projects.filter((project) => project.caseStudy);
+export const featuredProjects = projects.filter((project) => project.featured);

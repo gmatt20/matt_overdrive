@@ -22,7 +22,11 @@ export interface ProjectAward {
 export interface Project {
   slug: string;
   title: string;
-  /** Main-branch description, verbatim. */
+  /** Year built; shown on the card and used to group /projects. */
+  year: number;
+  /** Shown in the home page's Projects grid. */
+  featured?: boolean;
+  /** One or two sentences; used as the case study's meta description. */
   description: string;
   role?: string;
   period?: string;
@@ -32,8 +36,6 @@ export interface Project {
 
   stack?: TechItem[];
   image?: StaticImageData | string;
-  /** Has a writeup at content/projects/<slug>.mdx, served at /projects/<slug>. */
-  caseStudy?: boolean;
   /** Live site; shown as the first link. */
   href?: string;
   links?: ProjectLink[];
