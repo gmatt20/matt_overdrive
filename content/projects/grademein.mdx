@@ -1,0 +1,39 @@
+import interview from "@/public/grademein-interview.jpg";
+
+GradeMeIn is a learning management system that catches AI plagiarism with **proof instead of probability**. A team of four built it in 24 hours at SB Hacks XII, and it won **Best Use of Vultr**.
+
+## The problem
+
+Traditional AI detectors don't work. They flag students who genuinely write well, miss real AI use, and only ever give a probability score. A teacher can't act fairly on "73% likely AI."
+
+## The idea
+
+Instead of guessing after the fact, make AI assistance visible. When a teacher creates an assignment, GradeMeIn hides markers in the prompt: requirements that fit the topic naturally but are specific enough that they're unlikely to show up by accident. If those markers appear in a submission, that's concrete evidence, not a score.
+
+<Flow
+  steps={[
+    { label: "Assign", detail: "Teachers create assignments, with rubrics generated automatically." },
+    { label: "Mark", detail: "A Flask API uses Gemini 2.5 Flash to inject context-relevant markers into the prompt PDF." },
+    { label: "Check", detail: "Submissions are auto-graded and checked for the hidden markers." },
+    { label: "Interview", detail: "If plagiarism is suspected, a voice agent interviews the student in real time and reports back." },
+  ]}
+/>
+
+<Shot
+  src={interview}
+  alt="GradeMeIn's interview results page with transcript, verdict, and AI analysis"
+  caption="After the voice interview, the teacher sees the full transcript, a verdict, and an analysis of whether the student actually understood their own work."
+/>
+
+## My role
+
+- **Set up the project and repo** for the team to build on
+- **Built authentication** with Clerk
+- **Integrated Deepgram's voice agent** and built its frontend, which powers the real-time interview
+- **Deployed GradeMeIn to Vultr** with my teammate Jeffrey
+
+## Results
+
+- **Best Use of Vultr**, SB Hacks 2026
+- A working end-to-end system, from marker injection to live voice interviews, in 24 hours
+- Project on [Devpost](https://devpost.com/software/grademein/) and source on [GitHub](https://github.com/gmatt20/lms)

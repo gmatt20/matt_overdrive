@@ -1,266 +1,277 @@
-import tkd from "@/public/tkd.webp";
 import acm from "@/public/acm.webp";
-import aisc from "@/public/aisc.webp";
-import Bravo from "@/public/bravo.webp";
-import GradeMeIn from "@/public/GradeMeIn.webp";
-import BitWizards from "@/public/BitWizards.webp";
-import Cinemagine from "@/public/Cinemagine.webp";
-import neovim from "@/public/neovim.webp";
-import caremate from "@/public/caremate.webp";
-import neuronbook from "@/public/neuronbook.webp";
-import charity_water from "@/public/charity_water.webp";
-import ponder from "@/public/ponder.webp";
+import beautifulsoup from "@/public/beautifulsoup.png";
+import ecomind from "@/public/ecomind.jpg";
+import glammie from "@/public/glammie.jpg";
+import grademein from "@/public/grademein.jpg";
 import cast from "@/public/cast.webp";
+import khaos from "@/public/khaos.jpg";
+import sophron from "@/public/sophron-2.png";
+import tidewatch from "@/public/tidewatch.jpg";
+import tonavo from "@/public/tonavo-2.png";
 import uniconnect from "@/public/uniconnect.webp";
 
 import {
-  SiNextdotjs,
-  SiDeepgram,
-  SiClerk,
-  SiMongodb,
-  SiTailwindcss,
-  SiTauri,
-  SiSqlite,
-  SiGooglegemini,
-  SiTypescript,
-  SiDrizzle,
-  SiFigma,
-  SiLua,
-  SiNeovim,
-  SiHtml5,
-  SiCss3,
-  SiJavascript,
   SiClaude,
-  SiStripe,
-  SiPython,
-  SiPypi,
-  SiGithubactions,
-  SiPytest,
+  SiDeepgram,
   SiFlask,
-  SiLangchain,
   SiFastapi,
-  SiReact,
+  SiElectron,
+  SiOllama,
+  SiFigma,
+  SiGithubactions,
+  SiGooglegemini,
+  SiMongodb,
+  SiNextdotjs,
+  SiPypi,
+  SiPytest,
+  SiPython,
   SiSupabase,
+  SiSwift,
+  SiTailwindcss,
+  SiThreedotjs,
+  SiTypescript,
   SiVercel,
-  SiApple,
+  SiVultr,
 } from "react-icons/si";
-import { PlugZap, Database, BrainCircuit, CodeXml } from "lucide-react";
 import { Project } from "@/types/Project";
 
-export const ProjectData: Project[] = [
+/**
+ * Every project has a case study at content/projects/<slug>.mdx.
+ * Ranked strongest first within each year.
+ */
+export const projects: Project[] = [
   {
-    url: Bravo,
-    link: "https://agentbravo.xyz/",
-    title: "Agent Bravo AI",
+    slug: "tidewatch",
+    year: 2026,
+    featured: true,
+    title: "TideWatch",
     description:
-      "A live, voice-first AI calendar assistant built solo end-to-end. Real-time Deepgram voice pipeline with LLM command parsing, two-way Google Calendar sync, and Stripe subscription billing.",
-    techStack: [
-      { name: "Deepgram", icon: SiDeepgram },
+      "My idea, as a weather nerd: an interactive 3D model of Newport Beach that shows residents what this month's king tides mean for their own street, built from USGS elevation data and NOAA tide predictions. A Claude + Tavily agent writes a sourced action plan with sandbag sites, closures, and deadlines. I built the Three.js frontend, connected it to the backend, and presented the demo.",
+    role: "Product & Frontend Lead · Team of 2",
+    period: "Dec 2026",
+    status: "LIVE",
+    award: {
+      label: "1st Place, Orange County",
+      event: "Claude Community × Tavily Build Day · 1st of 20 teams",
+    },
+    stack: [
       { name: "Next.js", icon: SiNextdotjs },
+      { name: "Three.js", icon: SiThreedotjs },
       { name: "Claude", icon: SiClaude },
-      { name: "Stripe", icon: SiStripe },
-      { name: "Neon", icon: Database },
-      { name: "Drizzle", icon: SiDrizzle },
+      { name: "Tavily" },
+      { name: "NOAA + USGS data" },
     ],
-    alt: "Picture of Agent Bravo AI",
-    fit: "contain",
-    category: "flagship",
+    image: tidewatch,
+    href: "https://tidewatch-five.vercel.app",
+    links: [{ label: "GitHub", href: "https://github.com/gmatt20/tidewatch" }],
   },
   {
-    url: GradeMeIn,
-    link: "https://devpost.com/software/grademein/",
-    title: "GradeMeIn (SB Hacks Winner)",
+    slug: "tonavo",
+    year: 2026,
+    featured: true,
+    title: "Tonavo",
     description:
-      "An AI-powered LMS designed to detect plagiarism. Uses a custom voice agent to interview students about their submission to verify authorship.",
-    techStack: [
-      { name: "Hackathon", icon: CodeXml },
-      { name: "Next.js", icon: SiNextdotjs },
+      "A voice-first calendar assistant for macOS, built solo: a native Swift app on a FastAPI agent server, where a Claude tool-using loop edits Google Calendar through a validator with holds and undo. An eval harness took its pass rate from 64.6% to 99%.",
+    role: "Solo Founder & Engineer",
+    status: "IN DEV",
+    stack: [
+      { name: "Swift", icon: SiSwift },
+      { name: "FastAPI", icon: SiFastapi },
+      { name: "Claude", icon: SiClaude },
       { name: "Deepgram", icon: SiDeepgram },
-      { name: "MongoDB", icon: SiMongodb },
-      { name: "Tailwind", icon: SiTailwindcss },
+      { name: "Google Calendar API" },
+      { name: "Supabase", icon: SiSupabase },
     ],
-    alt: "Picture of GradeMeIn",
-    category: "hackathon-win",
+    image: tonavo,
   },
   {
-    url: cast,
-    link: "https://github.com/gmatt20/cast",
+    slug: "uniconnect",
+    year: 2026,
+    featured: true,
+    title: "UniConnect",
+    description:
+      "A two-sided platform for a live iOS campus-events app — an admin dashboard and a vendor portal (9 Santa Barbara businesses onboarded) on Supabase, plus the Next.js marketing site.",
+    role: "Lead Development Intern",
+    period: "Feb 2026 - May 2026",
+    status: "LIVE",
+    stack: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Supabase", icon: SiSupabase },
+      { name: "Vercel", icon: SiVercel },
+    ],
+    image: uniconnect,
+    href: "https://uniconnect.social",
+  },
+  {
+    slug: "cast",
+    year: 2026,
+    featured: true,
     title: "Cast",
     description:
-      "An open-source CLI that scaffolds new project structures from a single command. Published to PyPI with automated GitHub Actions releases and a pytest suite.",
-    techStack: [
+      "An open-source CLI that turns any repo, local or on GitHub, into a reusable template. One command spins up a working codebase and wires in add-ons like Tailwind and linting, cutting my project setup from 30 minutes to 10 seconds. Published to PyPI with automated GitHub Actions releases and a pytest suite.",
+    role: "Solo · Open source",
+    status: "LIVE",
+    stack: [
       { name: "Python", icon: SiPython },
       { name: "PyPI", icon: SiPypi },
       { name: "GitHub Actions", icon: SiGithubactions },
       { name: "pytest", icon: SiPytest },
     ],
-    alt: "Picture of Cast CLI",
-    fit: "contain",
-    category: "personal",
-  },
-  {
-    url: ponder,
-    link: "https://ponder-9thg-8xxgoc2uw-gmattdevs-4416s-projects.vercel.app/",
-    title: "Ponder",
-    description:
-      "A privacy-first notes app that runs offline. I built a dual database architecture with SQLite for the desktop app and IndexedDB for the browser.",
-    techStack: [
-      { name: "Tauri", icon: SiTauri },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "SQLite", icon: SiSqlite },
-      { name: "Zustand", icon: BrainCircuit },
+    image: cast,
+    position: "center",
+    links: [
+      { label: "PyPI", href: "https://pypi.org/project/cast-by-matt/" },
+      { label: "GitHub", href: "https://github.com/gmatt20/cast" },
     ],
-    alt: "Picture Ponder: Privacy First Notes App",
-    category: "personal",
   },
   {
-    url: neovim,
-    link: "https://github.com/gmatt20/overdrive.nvim/",
-    title: "overdrive.nvim",
+    slug: "khaos",
+    year: 2026,
+    featured: true,
+    title: "Khaos",
     description:
-      "My personal Neovim configuration written in Lua. Optimized for React and TypeScript development with custom LSP setups.",
-    techStack: [
-      { name: "Lua", icon: SiLua },
-      { name: "Neovim", icon: SiNeovim },
-      { name: "Lazy.nvim", icon: Database },
-      { name: "Mason", icon: PlugZap },
-    ],
-    alt: "Picture of overdrive.nvim",
-    category: "personal",
-  },
-  {
-    url: Cinemagine,
-    link: "https://devpost.com/software/cinemagine/",
-    title: "Cinemagine",
-    description:
-      "A movie discovery engine that uses RAG (Retrieval-Augmented Generation) to give personalized recommendations based on your current mood.",
-    techStack: [
-      { name: "Hackathon", icon: CodeXml },
+      "An interactive DJ playground that makes music-making fun for anyone, regardless of musical experience. Built in 12 minutes with Claude and demoed live to 100+ people at UC Irvine, now open source.",
+    role: "Solo · Open source",
+    status: "LIVE",
+    stack: [
       { name: "Next.js", icon: SiNextdotjs },
+      { name: "Claude", icon: SiClaude },
+      { name: "Vercel", icon: SiVercel },
+    ],
+    image: khaos,
+    href: "https://khaos-smoky.vercel.app",
+    links: [{ label: "GitHub", href: "https://github.com/gmatt20/khaos" }],
+  },
+  {
+    slug: "sophron",
+    year: 2026,
+    featured: true,
+    title: "Sophron",
+    description:
+      "A local-first desktop app for thinking out loud: on-device speech recognition, passage-level retrieval over your own Markdown notes, and a local model that replies with a reflection and one Socratic question. Started at a Y Combinator hackathon, then rebuilt solo.",
+    role: "Intelligence layer, then solo rebuild",
+    status: "IN DEV",
+    stack: [
+      { name: "Electron", icon: SiElectron },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Ollama", icon: SiOllama },
+      { name: "Orama" },
+      { name: "Qwen3-ASR" },
+      { name: "Kokoro TTS" },
+    ],
+    image: sophron,
+    links: [{ label: "GitHub", href: "https://github.com/gmatt20/sophron" }],
+  },
+  {
+    slug: "glammie",
+    year: 2026,
+    title: "Glammie",
+    description:
+      "A makeup studio for the iPhone Duo that renders a 3D portrait on-device, composites makeup into its texture, and lays out around the hinge like a compact mirror. Built with a team of three at Bitrig Hacks, hosted by Bitrig and Y Combinator.",
+    role: "iOS Engineer · Team of 3",
+    period: "Bitrig Hacks: iPhone Duo Edition",
+    stack: [
+      { name: "Swift", icon: SiSwift },
+      { name: "RealityKit" },
+      { name: "RevenueCat" },
+    ],
+    image: glammie,
+    links: [
+      { label: "Devpost", href: "https://devpost.com/software/glammie" },
+      { label: "GitHub", href: "https://github.com/gmatt20/makeup-palette" },
+    ],
+  },
+  {
+    slug: "ecomind",
+    year: 2026,
+    title: "EcoMind",
+    description:
+      "A full-stack energy-optimization suite (Chrome extension, VS Code extension, and dashboard) that audits LLM usage in real time, quantifying the energy, water, and CO₂ cost of AI queries. Took 3rd Overall and Best Hack for Climate Action at SF Hacks 2026.",
+    role: "Team of 3",
+    period: "SF Hacks 2026",
+    award: {
+      label: "3rd Overall · Best Hack for Climate Action",
+      event: "SF Hacks 2026",
+    },
+    stack: [
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Plasmo" },
       { name: "Gemini", icon: SiGooglegemini },
-      { name: "Clerk", icon: SiClerk },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "Actian VectorAI" },
     ],
-    alt: "Picture of Cinemagine",
-    category: "hackathon",
+    image: ecomind,
+    links: [
+      { label: "Demo video", href: "https://youtu.be/fmqZSVh-FCk" },
+      {
+        label: "GitHub",
+        href: "https://github.com/AlfredSjoqvist/san-francisco-2026",
+      },
+      {
+        label: "Shipyard",
+        href: "https://shipyardhq.tech/projects/33f4d675-0b43-459f-af28-7df520823a9a",
+      },
+    ],
   },
   {
-    url: BitWizards,
-    link: "https://devpost.com/software/bit-wizards/",
-    title: "BitWizards",
+    slug: "grademein",
+    year: 2026,
+    title: "GradeMeIn",
     description:
-      "An interactive educational platform built in 24 hours. Features complex game logic and responsive animations to make learning fun.",
-    techStack: [
-      { name: "Hackathon", icon: CodeXml },
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind", icon: SiTailwindcss },
-      { name: "Clerk", icon: SiClerk },
-    ],
-    alt: "Picture of BitWizards",
-    category: "hackathon",
-  },
-  {
-    url: neuronbook,
-    link: "https://devpost.com/software/neuronbook",
-    title: "NeuronBook",
-    description:
-      "Turns passive PDF reading into active mastery using AI-powered Socratic questions and a visual knowledge graph that evolves as you learn. Built at DeveloperWeek 2026.",
-    techStack: [
-      { name: "Hackathon", icon: CodeXml },
+      "An LMS that catches AI plagiarism with proof instead of probability: it hides context-relevant markers in assignment prompts, then verifies suspected work with a real-time voice interview. Built in 24 hours at SB Hacks XII.",
+    role: "Team of 4",
+    period: "SB Hacks XII",
+    award: { label: "Best Use of Vultr", event: "SB Hacks 2026" },
+    stack: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "Flask", icon: SiFlask },
-      { name: "LangChain", icon: SiLangchain },
-    ],
-    alt: "Picture of NeuronBook",
-    category: "hackathon",
-  },
-  {
-    url: caremate,
-    link: "https://devpost.com/software/caremate-ohnrv9",
-    title: "CareMate",
-    description:
-      "A multimodal AI platform that detects caregiver burnout in real time, synthesizing multiple data streams into a unified 0–100 risk score and generating actionable, tailored interventions. Built at RoseHack 2026.",
-    techStack: [
-      { name: "Hackathon", icon: CodeXml },
-      { name: "React Native", icon: SiReact },
-      { name: "FastAPI", icon: SiFastapi },
+      { name: "Deepgram", icon: SiDeepgram },
       { name: "Gemini", icon: SiGooglegemini },
+      { name: "Vultr", icon: SiVultr },
     ],
-    alt: "Picture of CareMate",
-    category: "hackathon",
+    image: grademein,
+    links: [
+      { label: "Devpost", href: "https://devpost.com/software/grademein/" },
+      { label: "GitHub", href: "https://github.com/gmatt20/lms" },
+    ],
   },
   {
-    url: uniconnect,
-    link: "https://uniconnect.social",
-    title: "UniConnect",
+    slug: "beautifulsoup",
+    year: 2026,
+    title: "Beautiful Soup Extensions",
     description:
-      "A two-sided platform for a live iOS campus-events app — an admin dashboard and a vendor portal (9 Santa Barbara businesses onboarded) on Supabase, plus the Next.js marketing site.",
-    techStack: [
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Supabase", icon: SiSupabase },
-      { name: "Vercel", icon: SiVercel },
-      { name: "iOS", icon: SiApple },
+      "New APIs inside Beautiful Soup, the Python HTML-parsing library: a SoupReplacer that transforms tags during parsing, function-based name and attribute transformers, and a generator that makes the parse tree iterable, each backed by pytest tests. Built for a UC Irvine MSWE course.",
+    role: "UC Irvine MSWE coursework",
+    stack: [
+      { name: "Python", icon: SiPython },
+      { name: "pytest", icon: SiPytest },
     ],
-    alt: "Picture of UniConnect",
-    category: "community",
+    image: beautifulsoup,
+    links: [
+      { label: "GitHub", href: "https://github.com/gmatt20/beautifulsoup" },
+    ],
   },
   {
-    url: acm,
-    link: "https://acm.cs.ucr.edu/",
+    slug: "acm",
+    year: 2025,
     title: "ACM @ UCR",
     description:
-      "The official website for UCR's largest Computer Science club. I worked in a frontend development team to serve over 1,000 active student members.",
-    techStack: [
+      "Three deployed Next.js sites for UCR student organizations (ACM, the AI Student Collective, and Taekwondo) used by 1,000+ students and faculty. Built from Figma designs with a frontend team of 5+.",
+    role: "Frontend Software Engineer",
+    period: "Jan 2025 - Dec 2025",
+    stack: [
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind", icon: SiTailwindcss },
-
       { name: "TypeScript", icon: SiTypescript },
+      { name: "Tailwind", icon: SiTailwindcss },
       { name: "Figma", icon: SiFigma },
     ],
-    alt: "Picture of the ACM @ UCR Website",
-    category: "community",
-  },
-  {
-    url: aisc,
-    link: "https://aisc.ucrhighlanders.org/",
-    title: "AI Student Collective",
-    description:
-      "A central resource hub for AI students at UCR. Built it with an awesome frontend team.",
-    techStack: [
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind", icon: SiTailwindcss },
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "Figma", icon: SiFigma },
+    image: acm,
+    href: "https://acm.cs.ucr.edu/",
+    links: [
+      { label: "AISC", href: "https://aisc.ucrhighlanders.org/" },
+      { label: "TKD", href: "https://tkd.ucrhighlanders.org/" },
     ],
-    alt: "Picture of the AI Student Collective @ UCR Website",
-    category: "community",
-  },
-  {
-    url: tkd,
-    link: "https://tkd.ucrhighlanders.org/",
-    title: "TKD @ UCR",
-    description:
-      "The official website for UCR Taekwondo team. Focused on fast load times and mobile responsiveness.",
-    techStack: [
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "Tailwind", icon: SiTailwindcss },
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "Figma", icon: SiFigma },
-    ],
-    alt: "Picture of The Taekwondo @ UCR Website",
-    category: "community",
-  },
-  {
-    url: charity_water,
-    link: "https://gmatt20.github.io/charity-water-lp/",
-    title: "Charity: Water Landing Page",
-    description:
-      "A responsive landing page project focused on semantic HTML and accessibility standards. This was built when I was a trainee at the Global Career Accelerator",
-    techStack: [
-      { name: "HTML5", icon: SiHtml5 },
-      { name: "CSS3", icon: SiCss3 },
-      { name: "JavaScript", icon: SiJavascript },
-    ],
-    alt: "Picture Charity: Water Landing Page",
-    category: "community",
   },
 ];
+
+export const featuredProjects = projects.filter((project) => project.featured);

@@ -1,0 +1,37 @@
+EcoMind reveals the hidden cost of AI. It sits between you and the chatbot, translates tokens into real-world energy, water, and CO₂, and gives you simple levers to cut them. Alfred Sjöqvist, Nicolas Dos Santos, and I built it in one weekend at SF Hacks 2026, where it took **3rd Overall** and **Best Hack for Climate Action**.
+
+## The problem
+
+Every prompt spins up GPUs in a data center, using electricity and water. But as users, we're flying blind: we have no idea whether a chat session burned a lightbulb's worth of energy or a house's worth. If you can't see it, you can't cut it.
+
+## What we built
+
+Three connected tools that catch energy waste where it happens:
+
+- **A Chrome extension** that injects a live widget into Gemini, ChatGPT, and Claude, tracking each conversation's footprint in mWh, mL of water, and grams of CO₂
+- **A VS Code extension** that tracks the footprint of coding agents and copilots
+- **A dashboard** that adds up usage across both and shows your cumulative savings
+
+The extension offers three levers to reduce the footprint:
+
+<Flow
+  steps={[
+    { label: "Semantic cache", detail: "Similar past questions are answered from a vector database instead of the model. Energy cost: near zero." },
+    { label: "Prompt compression", detail: "Redundant filler words are stripped before the prompt is sent, so the model has less to read." },
+    { label: "Concise replies", detail: "Guides the model to answer briefly, cutting output tokens by about 40%." },
+  ]}
+/>
+
+## My role
+
+I built the energy-saving machinery behind the extension:
+
+- **The token optimizer** that powers prompt compression
+- **The semantic cache:** embeddings for each query, stored and matched in an Actian VectorAI database
+- **Resources-saved tracking,** so the widget shows what each lever saved
+- Improvements to the **in-chat widget UI**
+
+## Results
+
+- **3rd Overall** and **Best Hack for Climate Action** at SF Hacks 2026, plus prizes from Broxi AI
+- Watch the [demo video](https://youtu.be/fmqZSVh-FCk), or read the [project writeup on Shipyard](https://shipyardhq.tech/projects/33f4d675-0b43-459f-af28-7df520823a9a) and the source on [GitHub](https://github.com/AlfredSjoqvist/san-francisco-2026)

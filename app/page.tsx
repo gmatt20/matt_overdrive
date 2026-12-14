@@ -1,19 +1,27 @@
-import Bento from "@/components/Bento";
-import Hero from "@/components/Hero";
+import { About } from "@/components/About";
 import Footer from "@/components/Footer";
-import { Projects } from "@/components/Projects";
-import { HackathonWins } from "@/components/HackathonWins";
+import Hero from "@/components/Hero";
+import { Experience } from "@/components/Experience";
+import { SelectedWork } from "@/components/SelectedWork";
 
 export default function MattOverdrive() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/20">
-      <main className="container px-4 py-12 md:px-8 md:py-24 max-w-7xl mx-auto space-y-32">
-        <Hero />
-        <Bento />
-        <HackathonWins />
-        <Projects />
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto max-w-[1240px] px-5 md:px-8">
+        <div className="lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[420px_minmax(0,1fr)] xl:gap-14">
+          <Hero />
+
+          <main className="pb-16 pt-16 lg:py-16">
+            <div className="space-y-24 lg:space-y-28">
+              <About />
+              <SelectedWork />
+              <Experience />
+            </div>
+          </main>
+        </div>
+
         <Footer />
-      </main>
+      </div>
     </div>
   );
 }

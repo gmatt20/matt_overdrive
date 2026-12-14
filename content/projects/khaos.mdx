@@ -1,0 +1,40 @@
+import demo from "@/public/khaos-demo.jpg";
+
+Khaos is a personal DJ playground that makes music-making fun for anyone. There's no music theory to learn: every pad is in key, so you pick a genre, mash some keys, and walk away with a beat.
+
+## Why I built it
+
+I wanted to see how far Anthropic's newest model could take a real, playable app in one sitting. I built Khaos in 12 minutes with Claude, then demoed it live in front of 100+ people at UC Irvine's Interdisciplinary Science & Engineering Building during a Claude community event. It quickly became the crowd favorite.
+
+<Shot
+  src={demo}
+  alt="Matthew demoing Khaos on a lecture-hall projector"
+  caption="Demoing Khaos live at UC Irvine's Interdisciplinary Science & Engineering Building."
+  href="https://www.linkedin.com/feed/update/urn:li:activity:7525822030336647168/"
+  source="Watch the demo on LinkedIn"
+/>
+
+## What I built
+
+A web app where every pad is tuned to the same key, so nothing you press sounds wrong:
+
+- **Pick a genre** like Trap, House, Techno, Drum & Bass, or Dubstep, with the tempo and scale shown up top (144 BPM in E Phrygian during the demo)
+- **Play the launchpad:** rows of note pads, a row of chord pads, and a row of drums from kick to crash
+- **Build a loop** in the sequencer, and shape it with sliders like energy and space
+
+After the demo, I open-sourced it and deployed it publicly so anyone can play.
+
+## How it works
+
+- **A hand-built audio engine on the Web Audio API:** oscillators and filters for synths, a waveshaper, a filtered feedback delay, and an analyser that drives the visualizer. Sampled instruments load on demand from General MIDI soundfonts through smplr.
+- **A procedural composer:** each genre defines its scale, chord progressions, and rhythms, and a seeded random generator writes drums, bass, pads, lead, and arpeggios on a 16-step grid. The same seed always makes the same song, and you can regenerate one part without touching the rest.
+- **Always in key:** pads map scale degrees to notes, so every pad lands inside the current scale, and you can record your own melody on top in up to four layers.
+
+## Results
+
+- Built in **12 minutes**, then demoed live to **100+ people**
+- Live at [khaos-smoky.vercel.app](https://khaos-smoky.vercel.app) and open source on [GitHub](https://github.com/gmatt20/khaos)
+
+## What's next
+
+Building Khaos beyond its first prototype.

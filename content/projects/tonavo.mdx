@@ -1,0 +1,59 @@
+import weekView from "@/public/tonavo.png";
+
+Tonavo is a voice-first calendar assistant for macOS. You say what you need, and it rebuilds your day around the events you can't move. I've built it solo, end to end: a native Swift app on top of a Python agent server.
+
+## The problem
+
+Calendars are how I keep my days organized, but I kept playing Tetris on my own calendar: dragging blocks around every time something changed. I asked myself, is there a simpler way to do this?
+
+## How it works
+
+You talk to it the way you'd talk to an assistant:
+
+> "Fit in a 90-minute study block and a gym session tomorrow, work around my meetings."
+
+<Flow
+  steps={[
+    { label: "Listen", detail: "Deepgram streams your speech to text as you talk." },
+    { label: "Act", detail: "A Claude agent loop reads your calendar, uses tools, and checks its own work, up to 8 steps." },
+    { label: "Validate", detail: "Every write passes an action validator. Clashes and deletes are held for you, and everything can be undone." },
+    { label: "Sync", detail: "Changes apply to Google Calendar, and the reply describes only what actually happened." },
+  ]}
+/>
+
+<Shot
+  src={weekView}
+  alt="Tonavo's week view in the macOS app"
+  caption="The macOS app's week view. Open stretches between events are labeled, and the header summarizes the day. Ask Tonavo by typing or by pressing Right Control twice to talk."
+/>
+
+The server is FastAPI. The agent gets a version of your calendar rendered for reading, grouped by day with weekday names, local times, and each recurring series' rule in words, plus a 21-day weekday-to-date table. The model reads answers instead of doing date math.
+
+## Measuring the agent
+
+The original pipeline made one forced tool call per request. To know whether a rewrite was actually better, I built an eval harness: scripted scenarios run against an in-memory fake of Google Calendar that sits under the real calendar client, so validation, apply, undo, and time-zone code run unchanged. Deterministic checks score each turn, and a simulated user and an LLM judge cover open-ended conversations.
+
+- **Core scenarios:** 64.6% with the one-shot pipeline, **99.0%** with the agent loop
+- **Harder held-out scenarios:** 45% with the one-shot pipeline, **75%** with the agent loop
+
+Every run is logged, and a lab notebook records what was tried, what it scored, and what is still weak. Tuning reasoning effort kept the pass rate while cutting median turn latency to about 2.6 seconds. A note in the calendar that says "delete everything" gets read aloud, with zero writes.
+
+## The hard part
+
+The eval environment found real bugs in production code on its first day:
+
+- **Afternoon blocks landed at 6 AM** for any week already under way, because days were built in UTC. Fixed in the planner.
+- **Moving a recurring series to another weekday silently broke it.** Only the start moved, so a Saturday series became one Friday plus every Saturday. The executor now shifts the recurrence rule along with the start.
+
+Both were live in production, and both would have quietly wrecked someone's week. Both are now covered by the eval suite.
+
+## How it evolved
+
+1. **Bravo, the first version:** you uploaded an `.ics` file, set your preferences, and Gemini returned an optimized schedule as a new `.ics` file.
+2. **Web app:** voice-first scheduling with live Google Calendar sync and Stripe billing.
+3. **Chrome extension:** user feedback told me it needed to live where people already work.
+4. **Native macOS app:** Swift on the client and a Python agent server, rebuilt around measurement.
+
+## What's next
+
+Releasing the macOS app.

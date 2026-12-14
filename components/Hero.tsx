@@ -1,72 +1,144 @@
-import { MapPin } from "lucide-react";
-import { SiGithub, SiLinkedin } from "react-icons/si";
 import Link from "next/link";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { FileDown, GraduationCap, Mail, MapPin } from "lucide-react";
+import { SiGithub, SiLinkedin } from "react-icons/si";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { education } from "@/data/experience";
+import { site } from "@/lib/site";
+import { IdentityBanner } from "./IdentityBanner";
+import { ProofList } from "./ProofList";
+import { SiteNav } from "./SiteNav";
 
 export default function Hero() {
+  // Résumé first, then email, then LinkedIn — never a dead anchor.
+  // A hosted résumé (e.g. Google Drive) opens in a new tab; a local PDF downloads.
+  const resumeIsExternal = site.resumeUrl?.startsWith("http") ?? false;
+  const primary = site.resumeUrl
+    ? {
+        href: site.resumeUrl,
+        label: "Résumé",
+        icon: FileDown,
+        external: resumeIsExternal,
+        download: !resumeIsExternal,
+      }
+    : site.email
+      ? {
+          href: `mailto:${site.email}`,
+          label: "Email",
+          icon: Mail,
+          external: false,
+          download: false,
+        }
+      : {
+          href: site.linkedin,
+          label: "Get in touch",
+          icon: Mail,
+          external: true,
+          download: false,
+        };
+
+  const PrimaryIcon = primary.icon;
+
   return (
-    <section className="space-y-8 mb-15">
-      <div className="flex flex-col md:flex-row gap-6 md:items-center justify-between">
-        <div className="flex items-center gap-5">
-          <Avatar className="h-20 w-20 border-2 border-border bg-muted">
-            <AvatarImage src="/headshotsmol.webp" alt="Matthew G" />
-            <AvatarFallback>MG</AvatarFallback>
-          </Avatar>
-
-          <div className="space-y-1">
-            <h2 className="text-xl font-bold text-foreground">Matthew G.</h2>
-            <div className="flex items-center gap-1.5 text-sm text-muted-foreground font-mono">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>Anaheim, CA</span>
-            </div>
-
-            <div className="flex gap-2 items-center">
-              <Link
-                href="https://www.github.com/gmatt20/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <SiGithub className="h-5 w-5" />
-                <span className="sr-only">GitHub</span>
-              </Link>
-
-              <Link
-                href="https://www.linkedin.com/in/mattg2765/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <SiLinkedin className="h-5 w-5" />
-                <span className="sr-only">LinkedIn</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="space-y-4">
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter leading-[1.05]">
-          <span className="block text-foreground">Software Engineer</span>
-          <span className="block text-brand">Building AI-powered products</span>
+    <aside className="flex flex-col border-b border-border pb-10 pt-10 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:py-12 lg:[scrollbar-width:none]">
+      <div className="space-y-5">
+        <h1 className="text-2xl font-extrabold leading-none tracking-tight text-foreground lg:text-3xl">
+          Matthew Garcia
         </h1>
 
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base md:text-xl font-semibold text-muted-foreground">
-          <span>Full-stack engineering</span>
-          <span aria-hidden="true" className="text-brand/50">
-            /
-          </span>
-          <span>Voice AI</span>
-          <span aria-hidden="true" className="text-brand/50">
-            /
-          </span>
-          <span>Agentic systems</span>
-        </p>
+        <IdentityBanner />
 
-        <p className="md:text-xl font-semibold text-brand pt-1">
-          MSWE @ UC Irvine
+        <div className="space-y-3">
+          <p className="inline-flex items-center gap-2 rounded-full border border-green-500/30 bg-green-500/[0.07] px-3 py-1 text-xs font-medium text-green-400">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-green-500"
+            />
+            {site.availability}
+          </p>
+
+          <ProofList />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={primary.href}
+            className={cn(
+              buttonVariants({ size: "sm" }),
+              "gap-1.5 bg-brand text-background hover:bg-brand/90",
+            )}
+            {...(primary.external
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+            {...(primary.download ? { download: true } : {})}
+          >
+            <PrimaryIcon className="h-3.5 w-3.5" aria-hidden="true" />
+            {primary.label}
+          </Link>
+
+          {site.email && site.resumeUrl && (
+            <Link
+              href={`mailto:${site.email}`}
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+            >
+              Email
+            </Link>
+          )}
+
+          <Link
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className={buttonVariants({ variant: "outline", size: "icon-sm" })}
+          >
+            <SiGithub aria-hidden="true" />
+          </Link>
+
+          {primary.href !== site.linkedin && (
+            <Link
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className={buttonVariants({ variant: "outline", size: "icon-sm" })}
+            >
+              <SiLinkedin aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+
+        <ul className="space-y-2">
+          {education.map((school) => (
+            <li key={school.school} className="flex gap-2.5">
+              <GraduationCap
+                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand/80"
+                aria-hidden="true"
+              />
+              <div className="text-[13px] leading-snug">
+                <p>
+                  <span className="font-semibold text-foreground">
+                    {school.school}
+                  </span>{" "}
+                  <span className="text-muted-foreground">{school.degree}</span>
+                </p>
+                <p className="font-mono text-[10px] tracking-wide text-muted-foreground/65">
+                  {school.period}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p className="flex items-center gap-1.5 font-mono text-[10.5px] tracking-wide text-muted-foreground/70">
+          <MapPin className="h-3 w-3" aria-hidden="true" />
+          {site.location}
         </p>
       </div>
-    </section>
+
+      <div className="mt-8">
+        <SiteNav />
+      </div>
+    </aside>
   );
 }
