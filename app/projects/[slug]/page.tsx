@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import { AwardBadge, Stack, StatusPill } from "@/components/ProjectBits";
+import { ZoomImage } from "@/components/ZoomImage";
 import { projects } from "@/data/projects";
 
 export const dynamicParams = false;
@@ -97,7 +98,11 @@ export default async function CaseStudyPage({
           </div>
 
           {project.image && (
-            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border bg-muted/30">
+            <ZoomImage
+              src={project.image}
+              alt={`${project.title} screenshot`}
+              className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-muted/30"
+            >
               <Image
                 src={project.image}
                 alt={`${project.title} screenshot`}
@@ -112,7 +117,7 @@ export default async function CaseStudyPage({
                       : "object-cover object-top"
                 }
               />
-            </div>
+            </ZoomImage>
           )}
         </header>
 

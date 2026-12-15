@@ -81,6 +81,6 @@ export const education: EducationEntry[] = [
     school: "UC Riverside",
     degree: "B.A. Psychology",
     location: "Riverside, CA",
-    period: "Conferred June 2026",
+    period: "June 2026",
   },
 ];

@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import { education } from "@/data/experience";
 import { site } from "@/lib/site";
 import { IdentityBanner } from "./IdentityBanner";
-import { ProofList } from "./ProofList";
 import { SiteNav } from "./SiteNav";
 
 export default function Hero() {
@@ -56,8 +55,6 @@ export default function Hero() {
             />
             {site.availability}
           </p>
-
-          <ProofList />
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -101,7 +98,10 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className={buttonVariants({ variant: "outline", size: "icon-sm" })}
+              className={buttonVariants({
+                variant: "outline",
+                size: "icon-sm",
+              })}
             >
               <SiLinkedin aria-hidden="true" />
             </Link>
