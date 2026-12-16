@@ -18,17 +18,14 @@ export function IdentityBanner() {
       </div>
 
       <div className="flex flex-col items-start gap-1.5 text-left">
-        <p className="text-sm font-bold tracking-tight text-foreground md:text-xl lg:text-base xl:text-lg">
+        <p className="text-base font-semibold tracking-tight text-foreground">
           Software Engineer
         </p>
-        <p className="text-[1.35rem] font-extrabold leading-[1.08] tracking-tight text-brand md:text-[2rem] lg:text-2xl xl:text-[1.75rem]">
+        <p className="text-xl font-bold leading-tight tracking-tight text-brand lg:text-2xl">
           Building AI-powered products
         </p>
-        <p className="text-[11px] font-bold leading-snug tracking-tight text-foreground md:text-[13px] lg:text-xs xl:text-[13px]">
+        <p className="text-sm font-medium leading-snug tracking-tight text-foreground/75">
           Full-stack engineering / Voice AI / Agentic systems
-        </p>
-        <p className="mt-3 text-[11px] font-bold tracking-tight text-brand md:mt-4 md:text-[13px] lg:mt-3 lg:text-xs xl:text-[13px]">
-          MSWE @ UC Irvine
         </p>
       </div>
     </div>

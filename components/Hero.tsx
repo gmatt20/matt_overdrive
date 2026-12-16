@@ -41,7 +41,7 @@ export default function Hero() {
   return (
     <aside className="flex flex-col border-b border-border pb-10 pt-10 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:py-12 lg:[scrollbar-width:none]">
       <div className="space-y-5">
-        <h1 className="text-2xl font-extrabold leading-none tracking-tight text-foreground lg:text-3xl">
+        <h1 className="text-3xl font-extrabold leading-none tracking-tight text-foreground lg:text-4xl">
           Matthew Garcia
         </h1>
 
