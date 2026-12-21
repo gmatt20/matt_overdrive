@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { ArrowDown, ArrowUpRight, PenLine } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ZoomImage } from "./ZoomImage";
 
 interface FlowStep {
   label: string;
@@ -51,8 +52,8 @@ export function Flow({ steps }: { steps: FlowStep[] }) {
 }
 
 /**
- * A captioned screenshot inside a case study. With `href`, the photo and a
- * caption link point to where it was originally posted.
+ * A captioned screenshot inside a case study. Clicking it opens a larger
+ * view; with `href`, the caption also links to where it was first posted.
  */
 export function Shot({
   src,
@@ -78,20 +79,13 @@ export function Shot({
 
   return (
     <figure className="mt-6">
-      {href ? (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block overflow-hidden rounded-xl border border-border bg-muted/20 p-3 transition-colors hover:border-brand/50"
-        >
-          {image}
-        </a>
-      ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-muted/20 p-3">
-          {image}
-        </div>
-      )}
+      <ZoomImage
+        src={src}
+        alt={alt}
+        className="w-full overflow-hidden rounded-xl border border-border bg-muted/20 p-3 transition-colors hover:border-brand/50"
+      >
+        {image}
+      </ZoomImage>
       {(caption || href) && (
         <figcaption className="mt-2.5 text-[12.5px] leading-relaxed text-muted-foreground/80">
           {caption}

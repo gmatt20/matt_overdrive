@@ -2,6 +2,7 @@ import Image from "next/image";
 import guitar from "@/public/about-guitar.jpg";
 import luna from "@/public/about-luna.jpg";
 import { Section } from "./Section";
+import { ZoomImage } from "./ZoomImage";
 
 function Highlight({ children }: { children: React.ReactNode }) {
   return <strong className="font-medium text-foreground">{children}</strong>;
@@ -35,7 +36,11 @@ export function About() {
               { src: luna, alt: "Luna, my dog, on the beach", caption: "Luna" },
             ].map((photo) => (
               <figure key={photo.caption} className="space-y-1.5">
-                <div className="relative aspect-[3/5] overflow-hidden rounded-lg border border-border bg-muted">
+                <ZoomImage
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="relative aspect-[3/5] w-full overflow-hidden rounded-lg border border-border bg-muted"
+                >
                   <Image
                     src={photo.src}
                     alt={photo.alt}
@@ -44,7 +49,7 @@ export function About() {
                     placeholder="blur"
                     className="object-cover"
                   />
-                </div>
+                </ZoomImage>
                 <figcaption className="font-mono text-[10.5px] tracking-wide text-muted-foreground/70">
                   {photo.caption}
                 </figcaption>
