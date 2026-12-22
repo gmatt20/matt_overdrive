@@ -1,17 +1,73 @@
 import demo from "@/public/tidewatch-demo.jpg";
 import team from "@/public/tidewatch-team.jpg";
 
-TideWatch shows a Newport Beach resident what the Christmas-week king tide will do to **their own street**, in 3D, along with a sourced plan for what to do about it. Brandon Shin and I built it in one day, and it took 1st of 20 teams in Orange County.
+TideWatch shows a Newport Beach resident what the tides will do to **their own street**, in a 3D predictive simulation, along with a sourced plan for what to do about it. Brandon Shin and I built it in one day, and it took 1st of 20 teams in Orange County.
 
 ## The problem
 
-I'm a weather nerd, and this year Newport Beach gave me a lot to watch. Tropical Storm Rachel's swell broke through the sand berms and flooded the Balboa Peninsula, and the city declared another emergency ahead of the Christmas king tides. Parts of Balboa Island sit below the high-tide line, held dry only by seawalls.
+In late 2026, Southern California experienced unusual weather events including El Niño, Hurricane Rachel, king tides, swells, Santa Ana Winds, and atmospheric rivers which broke many records. All of these weather events led to multiple disasters along the California Coast. Some particular cities that has been in the news most oftenare Newport Beach and Laguna Beach. I'm a weather nerd, and this year Newport Beach and Laguna Beach gave me a lot to watch. Tropical Storm Rachel's swell broke through the sand berms and flooded the Balboa Peninsula, and the city declared another emergency ahead of the Christmas king tides. Parts of Balboa Island sit below the high-tide line, held dry only by seawalls.
 
-The data to understand that risk is public. NOAA predicts the tides, USGS measures the ground, and the National Weather Service issues alerts. But it's scattered across agencies and written for experts. A resident just wants to know: **will the water reach my street, and what should I do before it does?**
+The data to understand that risk is already public. NOAA predicts the tides, USGS measures the ground, and the National Weather Service issues alerts. But it's scattered across agencies and written for experts. A resident just wants to know: **will the water reach my street, and what should I do before it does?** So we built TideWatch to give Newport Beach residents awareness and preparedness for future tides.
+
+## Constraints
+
+We had 5 hours and a team of two to build our prototype, so I worked with Brandon Shin to scope it down to Newport Beach, one of the Orange County cities hit hardest by coastal flooding. To keep the scope narrow enough to ship fast, we cut multi-city support, a general weather dashboard, and hurricane and atmospheric patterns, all of which would be useful after the hackathon.
+
+We also limited ourselves to official data from agencies like NOAA and USGS rather than scraped or crowd-sourced sources like subreddits, because accurate and reliable predictions matter when people use them to make informed decisions. That choice made the backend data pipeline more complex, since agency data is hard for residents to read.
+
+Finally, we set a rule that no number in TideWatch could come from the AI model. A hallucinated water level could lead someone into a dangerous mistake and leave TideWatch liable, so every water level, elevation, and alert comes directly from an agency. Claude, accessed through UC Irvine's ZotGPT, only turns sourced local guidance from Tavily into an action plan with citations.
+
+## The solution
+
+We built TideWatch to use a variety of reliable and accurate agencies and services:
+
+- NOAA for tide predictions at the Newport Bay entrance.
+- USGS for ground elevation: the street height at each address, and a grid of ground heights across Newport Bay for the 3D terrain.
+- US Census Bureau geocoder for address lookup.
+- OpenStreetMap for real building footprints in the 3D model.
+- National Weather Service for active weather alerts.
+- Tavily for searching and extracting current local guidance, like sandbag sites and closures, which Claude (powered by UC Irvine's ZotGPT) turns into a sourced action plan.
+
+A Newport Beach resident enters an address, and the backend builds a briefing in five steps:
+
+<Flow
+  steps={[
+    {
+      label: "Locate",
+      detail: "Geocode the address and look up its ground elevation from USGS.",
+    },
+    {
+      label: "Predict",
+      detail:
+        "Pull NOAA tide predictions and adjust for how high the harbor has been running.",
+    },
+    {
+      label: "Compare",
+      detail:
+        "Check the highest expected peak against the street: high, watch, or low risk.",
+    },
+    {
+      label: "Research",
+      detail:
+        "Claude uses Tavily to find current sandbag sites, closures, and city guidance.",
+    },
+    {
+      label: "Brief",
+      detail:
+        "Claude writes an action plan with deadlines and a source for every item.",
+    },
+  ]}
+/>
+
+I built the scene in react-three-fiber with custom water shaders. The terrain is a 180 × 120 grid of USGS 3DEP ground heights over Newport Bay, and the buildings are OpenStreetMap footprints, both prepared by data scripts I wrote. For the three demo addresses, a close-up block scene uses a finer 5 m USGS grid. NOAA's tide predictions drive the water, so you can watch it rise and fall across any date range or jump straight to the peak. Ground below the water line turns red, which makes the risk obvious at a glance.
+
+### Keeping the AI honest
+
+**Every number comes from NOAA, USGS, or the NWS, never from the model.** Claude only researches and writes. Its output is validated against a shared schema, and we drop any finding whose address doesn't appear on the page it cites. We added that check after catching Claude presenting last October's sandbag sites as current.
 
 ## My role
 
-TideWatch was my idea. Brandon built the backend data pipeline and the research agent. I owned everything a resident sees and touches:
+I formulatd and lead the development of TideWatch. Brandon built the backend data pipeline and the research agent. I owned everything a resident sees and touches:
 
 - **The frontend:** the 3D model of Newport Beach, the tide timeline you can scrub across the week, and the address search
 - **The integration:** connecting the frontend to the backend's briefing API
@@ -25,26 +81,6 @@ TideWatch was my idea. Brandon built the backend data pipeline and the research 
 />
 
 ## How it works
-
-You enter an address, and the backend builds a briefing in five steps:
-
-<Flow
-  steps={[
-    { label: "Locate", detail: "Geocode the address and look up its ground elevation from USGS." },
-    { label: "Predict", detail: "Pull NOAA tide predictions and adjust for how high the harbor has been running." },
-    { label: "Compare", detail: "Check the highest expected peak against the street: high, watch, or low risk." },
-    { label: "Research", detail: "Claude uses Tavily to find current sandbag sites, closures, and city guidance." },
-    { label: "Brief", detail: "Claude writes an action plan with deadlines and a source for every item." },
-  ]}
-/>
-
-### The 3D view
-
-I built the scene in react-three-fiber with custom water shaders. The terrain is a 180 × 120 grid of USGS 3DEP ground heights over Newport Bay, and the buildings are OpenStreetMap footprints, both prepared by data scripts I wrote. For the three demo addresses, a close-up block scene uses a finer 5 m USGS grid. NOAA's tide predictions drive the water, so you can watch it rise and fall across any date range or jump straight to the peak. Ground below the water line turns red, which makes the risk obvious at a glance.
-
-### Keeping the AI honest
-
-**Every number comes from NOAA, USGS, or the NWS, never from the model.** Claude only researches and writes. Its output is validated against a shared schema, and we drop any finding whose address doesn't appear on the page it cites. We added that check after catching Claude presenting last October's sandbag sites as current.
 
 ## The hard part
 
