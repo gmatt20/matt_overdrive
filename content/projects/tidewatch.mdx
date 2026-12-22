@@ -5,27 +5,35 @@ TideWatch shows a Newport Beach resident what the tides will do to **their own s
 
 ## The problem
 
-In late 2026, Southern California experienced unusual weather events including El Niño, Hurricane Rachel, king tides, swells, Santa Ana Winds, and atmospheric rivers which broke many records. All of these weather events led to multiple disasters along the California Coast. Some particular cities that has been in the news most oftenare Newport Beach and Laguna Beach. I'm a weather nerd, and this year Newport Beach and Laguna Beach gave me a lot to watch. Tropical Storm Rachel's swell broke through the sand berms and flooded the Balboa Peninsula, and the city declared another emergency ahead of the Christmas king tides. Parts of Balboa Island sit below the high-tide line, held dry only by seawalls.
+In late 2026, Southern California experienced unusual weather events including El Niño, Hurricane Rachel, king tides, swells, Santa Ana Winds, and atmospheric rivers which broke many records. All of these weather events led to multiple disasters along the California Coast. Some particular cities that have been in the news most often are Newport Beach and Laguna Beach. I'm a weather nerd, and this year Newport Beach and Laguna Beach gave me a lot to watch. Tropical Storm Rachel's swell broke through the sand berms and flooded the Balboa Peninsula, and the city declared another emergency ahead of the Christmas king tides. Parts of Balboa Island sit below the high-tide line, held dry only by seawalls.
 
 The data to understand that risk is already public. NOAA predicts the tides, USGS measures the ground, and the National Weather Service issues alerts. But it's scattered across agencies and written for experts. A resident just wants to know: **will the water reach my street, and what should I do before it does?** So we built TideWatch to give Newport Beach residents awareness and preparedness for future tides.
 
-## Constraints
+## My role
 
-We had 5 hours and a team of two to build our prototype, so I worked with Brandon Shin to scope it down to Newport Beach, one of the Orange County cities hit hardest by coastal flooding. To keep the scope narrow enough to ship fast, we cut multi-city support, a general weather dashboard, and hurricane and atmospheric patterns, all of which would be useful after the hackathon.
+I formulated and led the development of TideWatch. Brandon built the backend data pipeline and the research agent. I owned everything a resident sees and touches:
 
-We also limited ourselves to official data from agencies like NOAA and USGS rather than scraped or crowd-sourced sources like subreddits, because accurate and reliable predictions matter when people use them to make informed decisions. That choice made the backend data pipeline more complex, since agency data is hard for residents to read.
+- **The frontend:** the 3D model of Newport Beach, the tide timeline you can scrub across the week, and the address search
+- **The integration:** connecting the frontend to the backend's briefing API
+- **The finish:** the final polish, and presenting the live demo to the judges
 
-Finally, we set a rule that no number in TideWatch could come from the AI model. A hallucinated water level could lead someone into a dangerous mistake and leave TideWatch liable, so every water level, elevation, and alert comes directly from an agency. Claude, accessed through UC Irvine's ZotGPT, only turns sourced local guidance from Tavily into an action plan with citations.
+<Shot
+  src={demo}
+  alt="Matthew presenting TideWatch's 3D flood view of a Newport Beach address"
+  caption="Presenting the live demo: a Newport Beach address, with flooded ground shown in red."
+  href="https://www.linkedin.com/feed/update/urn:li:activity:7537767111004434432/"
+/>
 
-## The solution
+## Architecture
 
 We built TideWatch to use a variety of reliable and accurate agencies and services:
 
 - NOAA for tide predictions at the Newport Bay entrance.
 - USGS for ground elevation: the street height at each address, and a grid of ground heights across Newport Bay for the 3D terrain.
-- US Census Bureau geocoder for address lookup.
+- US Census Bureau geocoder for address lookup, with OpenStreetMap's Nominatim as a fallback.
 - OpenStreetMap for real building footprints in the 3D model.
 - National Weather Service for active weather alerts.
+- A Newport Harbor water-level gauge (BYBC1, read through Iowa State's Mesonet) for how high the harbor is running above predictions, since NOAA's Newport Bay station closed in 1994 and has no live readings.
 - Tavily for searching and extracting current local guidance, like sandbag sites and closures, which Claude (powered by UC Irvine's ZotGPT) turns into a sourced action plan.
 
 A Newport Beach resident enters an address, and the backend builds a briefing in five steps:
@@ -61,28 +69,19 @@ A Newport Beach resident enters an address, and the backend builds a briefing in
 
 I built the scene in react-three-fiber with custom water shaders. The terrain is a 180 × 120 grid of USGS 3DEP ground heights over Newport Bay, and the buildings are OpenStreetMap footprints, both prepared by data scripts I wrote. For the three demo addresses, a close-up block scene uses a finer 5 m USGS grid. NOAA's tide predictions drive the water, so you can watch it rise and fall across any date range or jump straight to the peak. Ground below the water line turns red, which makes the risk obvious at a glance.
 
+## Key decisions and tradeoffs
+
+We had 5 hours and a team of two to build our prototype, so I worked with Brandon Shin to scope it down to Newport Beach, one of the Orange County cities hit hardest by coastal flooding. To keep the scope narrow enough to ship fast, we cut multi-city support, a general weather dashboard, and hurricane and atmospheric patterns, all of which would be useful after the hackathon.
+
+We also limited ourselves to official data from agencies like NOAA and USGS rather than scraped or crowd-sourced sources like subreddits, because accurate and reliable predictions matter when people use them to make informed decisions. That choice made the backend data pipeline more complex, since agency data is hard for residents to read.
+
+Finally, we set a rule that no number in TideWatch could come from the AI model. A hallucinated water level could lead someone into a dangerous mistake and leave TideWatch liable, so every water level, elevation, and alert comes directly from an agency. Claude, accessed through UC Irvine's ZotGPT, only turns sourced local guidance from Tavily into an action plan with citations.
+
 ### Keeping the AI honest
 
 **Every number comes from NOAA, USGS, or the NWS, never from the model.** Claude only researches and writes. Its output is validated against a shared schema, and we drop any finding whose address doesn't appear on the page it cites. We added that check after catching Claude presenting last October's sandbag sites as current.
 
-## My role
-
-I formulatd and lead the development of TideWatch. Brandon built the backend data pipeline and the research agent. I owned everything a resident sees and touches:
-
-- **The frontend:** the 3D model of Newport Beach, the tide timeline you can scrub across the week, and the address search
-- **The integration:** connecting the frontend to the backend's briefing API
-- **The finish:** the final polish, and presenting the live demo to the judges
-
-<Shot
-  src={demo}
-  alt="Matthew presenting TideWatch's 3D flood view of a Newport Beach address"
-  caption="Presenting the live demo: a Newport Beach address, with flooded ground shown in red."
-  href="https://www.linkedin.com/feed/update/urn:li:activity:7537767111004434432/"
-/>
-
-## How it works
-
-## The hard part
+## What broke and how I fixed it
 
 **Labels that kept disappearing.** The 3D scene labels landmarks and water levels. I started with drei's `Html` component, which mounts a separate React root for every label, and in development React's Strict Mode tore those roots down mid-render. I replaced them with a single DOM overlay beside the canvas: labels render once, get repositioned every frame, and stack in the side gutters with leader lines so they never overlap.
 
