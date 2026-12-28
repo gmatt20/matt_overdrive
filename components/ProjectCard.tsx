@@ -7,8 +7,7 @@ import { ProjectPlate } from "./ProjectBits";
 
 /**
  * Image, name, and year. Award-winning projects get a gold outline and
- * their placing. Lead projects span the full width with a taller image
- * and a one-line summary. Everything else lives in the case study.
+ * their placing. Everything else lives in the case study.
  */
 export function ProjectCard({
   project,
@@ -18,7 +17,6 @@ export function ProjectCard({
   priority?: boolean;
 }) {
   const award = project.award;
-  const lead = project.lead;
 
   return (
     <Link
@@ -33,8 +31,7 @@ export function ProjectCard({
     >
       <div
         className={cn(
-          "relative overflow-hidden border-b bg-muted/20",
-          lead ? "aspect-[16/10] sm:aspect-[2/1]" : "aspect-[16/10]",
+          "relative aspect-[16/10] overflow-hidden border-b bg-muted/20",
           award ? "border-yellow-500/25" : "border-border",
         )}
       >
@@ -44,11 +41,7 @@ export function ProjectCard({
             alt={`${project.title} screenshot`}
             fill
             priority={priority}
-            sizes={
-              lead
-                ? "(min-width: 1024px) 720px, 100vw"
-                : "(min-width: 1024px) 34vw, (min-width: 640px) 46vw, 100vw"
-            }
+            sizes="(min-width: 1024px) 34vw, (min-width: 640px) 46vw, 100vw"
             className={cn(
               "object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]",
               project.position === "center" ? "object-center" : "object-top",
@@ -59,14 +52,9 @@ export function ProjectCard({
         )}
       </div>
 
-      <div className={cn("space-y-1.5 px-5 py-4", lead && "sm:px-6 sm:py-5")}>
+      <div className="space-y-1.5 px-5 py-4">
         <div className="flex items-center justify-between gap-3">
-          <h3
-            className={cn(
-              "font-semibold tracking-tight text-foreground",
-              lead ? "text-lg" : "text-[15px]",
-            )}
-          >
+          <h3 className="text-[15px] font-semibold tracking-tight text-foreground">
             {project.title}
           </h3>
           <span className="flex items-center gap-2 font-mono text-[11px] tracking-wide text-muted-foreground">
@@ -85,12 +73,6 @@ export function ProjectCard({
           <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-yellow-500">
             <Trophy className="h-3 w-3 shrink-0" aria-hidden="true" />
             {award.label}
-          </p>
-        )}
-
-        {lead && (
-          <p className="pt-1 text-sm leading-relaxed text-muted-foreground">
-            {project.summary}
           </p>
         )}
       </div>

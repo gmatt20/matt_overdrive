@@ -19,13 +19,25 @@ export interface ProjectAward {
   href?: string;
 }
 
+/**
+ * Where a project is listed: the four featured projects lead, client and
+ * community work sits in its own list, and everything else is a compact list.
+ */
+export type ProjectGroup = "featured" | "client" | "more";
+
 export interface Project {
   slug: string;
   title: string;
-  /** Year built; shown on the card and used to group /projects. */
-  year: number;
-  /** Shown in the home page's Projects grid. */
-  featured?: boolean;
+  /** Year built; shown on the card. */
+  year?: number;
+  group: ProjectGroup;
+  /**
+   * False for work without a case study (no MDX file). Its rows link to
+   * `href` instead, and no /projects/<slug> page is built for it.
+   */
+  caseStudy?: boolean;
+  /** One line for compact rows. */
+  summary: string;
   /** One or two sentences; used as the case study's meta description. */
   description: string;
   role?: string;

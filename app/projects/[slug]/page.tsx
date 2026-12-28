@@ -6,19 +6,19 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Footer from "@/components/Footer";
 import { AwardBadge, Stack, StatusPill } from "@/components/ProjectBits";
 import { ZoomImage } from "@/components/ZoomImage";
-import { projects } from "@/data/projects";
+import { caseStudies } from "@/data/projects";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return caseStudies.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = caseStudies.find((p) => p.slug === slug);
   if (!project) return {};
 
   return {
@@ -32,10 +32,13 @@ export default async function CaseStudyPage({
   params,
 }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
+  const project = caseStudies.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  // "Next project" cycles through the listed case studies only; unlisted
+  // pages still resolve and point back into the list.
+  const listed = caseStudies.filter((p) => p.group !== "more");
+  const next = listed[(listed.indexOf(project) + 1) % listed.length];
 
   const { default: Content } = await import(
     `@/content/projects/${project.slug}.mdx`
@@ -51,11 +54,11 @@ export default async function CaseStudyPage({
       <div className="mx-auto max-w-3xl px-5 md:px-8">
         <header className="space-y-6 pb-10 pt-10 md:pt-14">
           <Link
-            href="/projects"
+            href="/#projects"
             className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-3 w-3" aria-hidden="true" />
-            All projects
+            Projects
           </Link>
 
           <div className="space-y-3">

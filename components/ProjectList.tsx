@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Trophy } from "lucide-react";
 import { projectHref } from "@/data/projects";
@@ -5,15 +6,18 @@ import { cn } from "@/lib/utils";
 import { Project } from "@/types/Project";
 
 /**
- * One line per project: name, award or role, and a summary. Rows open the
- * case study, or the live site for work that has none.
+ * One line per project: name, award or role, and a summary, with an optional
+ * screenshot thumbnail. Rows open the case study, or the live site for work
+ * that has none.
  */
 export function ProjectList({
   title,
   projects,
+  thumbnails,
 }: {
   title: string;
   projects: Project[];
+  thumbnails?: boolean;
 }) {
   return (
     <div className="space-y-3">
@@ -33,9 +37,21 @@ export function ProjectList({
                 {...(external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="group flex scroll-mt-24 items-start justify-between gap-4 py-3.5"
+                className="group flex scroll-mt-24 items-start gap-4 py-3.5"
               >
-                <span className="min-w-0 space-y-1">
+                {thumbnails && project.image && (
+                  <span className="relative mt-0.5 aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-md border border-border bg-muted/20 sm:w-32">
+                    <Image
+                      src={project.image}
+                      alt=""
+                      fill
+                      sizes="128px"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                  </span>
+                )}
+
+                <span className="min-w-0 flex-1 space-y-1">
                   <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="text-[15px] font-semibold tracking-tight text-foreground transition-colors group-hover:text-brand">
                       {project.title}
