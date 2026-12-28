@@ -4,7 +4,16 @@ EcoMind reveals the hidden cost of AI. It sits between you and the chatbot, tran
 
 Every prompt spins up GPUs in a data center, using electricity and water. But as users, we're flying blind: we have no idea whether a chat session burned a lightbulb's worth of energy or a house's worth. If you can't see it, you can't cut it.
 
-## What we built
+## My role
+
+I built the energy-saving machinery behind the extension:
+
+- **The token optimizer** that powers prompt compression
+- **The semantic cache:** embeddings for each query, stored and matched in an Actian VectorAI database
+- **Resources-saved tracking,** so the widget shows what each lever saved
+- Improvements to the **in-chat widget UI**
+
+## Architecture
 
 Three connected tools that catch energy waste where it happens:
 
@@ -22,14 +31,17 @@ The extension offers three levers to reduce the footprint:
   ]}
 />
 
-## My role
+<Gap>
+  ## Key decisions and tradeoffs
 
-I built the energy-saving machinery behind the extension:
+  Nothing in the repo covers this yet. One or two choices you made in your part (the token optimizer or the semantic cache) and what each cost: for example, how similar a past question had to be to count as a cache hit, and what that risked. This whole section stays hidden until it's written.
+</Gap>
 
-- **The token optimizer** that powers prompt compression
-- **The semantic cache:** embeddings for each query, stored and matched in an Actian VectorAI database
-- **Resources-saved tracking,** so the widget shows what each lever saved
-- Improvements to the **in-chat widget UI**
+<Gap>
+  ## What broke and how I fixed it
+
+  Nothing in the repo covers this yet. Something that broke during the weekend in the cache, the optimizer, or the widget, and how you fixed it. This whole section stays hidden until it's written.
+</Gap>
 
 ## Results
 
